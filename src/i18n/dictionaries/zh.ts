@@ -1,0 +1,214 @@
+import type { Dictionary } from "../types";
+
+export const zh = {
+  meta: {
+    title: "Mo Kaiko 的个人网站",
+  },
+  profile: {
+    name: "Mo Kaiko",
+    location: "日本东京新宿区",
+    position: "AI 应用工程师",
+    positionSub: "区块链・Web3・智能合约・Solidity 工程师",
+    bio: "专注于 LLM 应用产品与自主 Agent 开发的 AI 应用工程师。同时也是专注于 Web3、NFT、智能合约开发的区块链工程师。",
+  },
+  skills: {
+    heading: "AI 技能",
+    groups: {
+      llm: "LLM 应用开发",
+      tools: "AI 开发工具",
+      ml: "机器学习基础",
+    },
+  },
+  certificates: {
+    heading: "AI 证书 / NFT 证书",
+    groups: {
+      ai: "AI 证书",
+      nft: "NFT 证书",
+    },
+    items: {
+      claudeCode101: {
+        title: "Claude Code 101 认证",
+        description: [
+          "Claude Academy 课程完成认证。",
+          "该课程系统学习 Claude Code 的核心用法：",
+          "✓ 在终端中以自然语言驱动完整开发流程",
+          "✓ 代码库理解、编写、重构与调试",
+          "✓ 上下文管理与项目级指令配置",
+          "✓ 工具调用与自定义工作流扩展",
+        ],
+      },
+      aiCapabilities: {
+        title: "AI 能力与局限 认证",
+        description: [
+          "Claude Academy 课程完成认证。",
+          "该课程系统梳理 AI 的能力边界与使用准则：",
+          "✓ 大语言模型的能力范围与典型局限",
+          "✓ 幻觉、知识时效性与适用边界的识别",
+          "✓ 降低风险的验证习惯与使用方法",
+          "✓ 在实际工作流中负责任地使用 AI",
+        ],
+      },
+      alchemyU: {
+        title: "Alchemy University EVM Chain 认证",
+        description: [
+          "此 NFT 证明持有者已成功完成 Alchemy University EVM Chain 开发者认证，展示了以下方面的熟练掌握：",
+          "✓ EVM 架构与基础",
+          "✓ 使用 Solidity 进行智能合约开发",
+          "✓ DApp 开发与部署",
+          "✓ 区块链安全最佳实践",
+          "✓ 与以太坊及 Layer 2 解决方案的交互",
+        ],
+      },
+      encode: {
+        title: "Encode 毕业证书",
+        description: [
+          "🎓 ETHDenver × Encode Club Solidity 训练营第一期毕业认证",
+          "成功完成2022年10月首期 intensive Solidity 开发训练营，证明持有者已掌握：",
+          "✓ 智能合约开发与部署",
+          "✓ Solidity高级编程技巧",
+          "✓ DeFi协议原理与实现",
+          "✓ 区块链安全与最佳实践",
+          "✓ 去中心化应用架构设计",
+        ],
+      },
+      ethereum10Years: {
+        title: "以太坊十周年纪念",
+        description: [
+          "十年铸就传奇，代码改变世界。",
+          "此NFT见证持有者与以太坊共同成长的旅程，是对区块链先驱者的崇高致敬，象征着对去中心化未来的不懈追求。",
+        ],
+      },
+    },
+  },
+  projects: {
+    heading: "项目展示",
+    groups: {
+      edu: "教育 / 效率",
+      life: "生活 / 工具",
+      web3: "区块链 / Web3",
+    },
+    items: {
+      nyushi: {
+        title: "大学院入试对策",
+        description: [
+          "面向日本大学院（修士）考生的 AI 学习平台，以历年真题为基础，从零基础开始备考。",
+          "・真题解析：深入分析 13 年历年真题，把握出题规律",
+          "・学习路线图：依据先修关系与考点领域规划高效学习路径",
+          "・逐年刷题：按年份逐题练习、记录笔记，一题一题攻克",
+          "・考点预测：依据历年出题趋势预测下一年度考点",
+          "・高频模拟题：围绕高频考点编排的实战模拟练习",
+          "・AI 讲解：每个考点均提供 24 小时 AI 个性化讲解",
+          "・支持 5 种语言：日 / 简中 / 繁中 / 韩 / 英",
+        ],
+      },
+      firstra: {
+        title: "Firstra - 学习与任务管理工具",
+        description: [
+          "一款集学习管理与任务管理于一体的自学应用。注册参考书、设定目标、记录每日进度，用交互式图表追踪学习轨迹。",
+          "・注册参考书，设定目标（页数/题数/单元数）与学习周期",
+          "・每日记录进度，通过交互式图表对比计划与实际学习曲线",
+          "・内置番茄钟计时器，可自定义提示音，提升专注力",
+          "・自定义任务管理，支持重复排程与颜色标签",
+          "・支持 10 种语言：日 / 英 / 简中 / 繁中 / 韩 / 印 / 法 / 印尼 / 越 / 西",
+          "・Pro 功能：自定义主题、封面图片、图表背景、高级提示音、自定义头像等",
+          "・提供 Web 应用及原生 iOS App",
+        ],
+      },
+      integralPractice: {
+        title: "积分实战练习",
+        description: [
+          "积分演练习题集 App（iOS / Android），题目由私塾讲师编写。",
+          "・收录从基础到应用水平的题目，可循序渐进地提升",
+          "・每题标注《発想》，讲清「为什么要用这个方法」",
+          "・三级结构：章一览 → 内容一览 → 题目 / 解答",
+          "・进度条与对勾标记，完成度一目了然",
+          "・「需复习」模式，可按小题或题组筛选",
+          "・公式用原生 LaTeX 渲染，不依赖图片，自动适配字号与深色模式",
+          "・手机 / 平板自适应；无服务器、无账号、无内购，一次买断",
+          "・支持 5 种语言：日 / 英 / 简中 / 繁中 / 韩",
+        ],
+      },
+      tokyoChinese: {
+        title: "东京美味中国料理大全",
+        description: [
+          "面向在日华人及热爱正宗中餐的日本人，提供东京美味中餐厅指南。",
+          "使用 Next.js 和 Tailwind CSS 构建，采用响应式设计。",
+          "・支持 4 种语言：日 / 简中 / 繁中 / 英",
+        ],
+      },
+      nitchuGakuin: {
+        title: "日中学院数字藏品集合",
+        description: [
+          "“日中学院数字藏品”项目旨在为学校及校友提供一个可持续、低成本的数字藏品发行、领取与空投平台。",
+          "基于以太坊二层网络的 Optimism（极低的Gas费），实现 ERC-1155 标准的可升级合约系统。",
+          "・支持创建多种数字藏品（Collection）",
+          "・每个藏品可以对应多个数量（1155标准、NFT、SFT）",
+          "・支持 SVG 图片直接存储上链，无需外部链接",
+          "・支持白名单、空投、免费领取",
+          "・可升级（UUPS 模式）",
+        ],
+      },
+      volcano: {
+        title: "火山 NFT",
+        description: [
+          "通过 VolcanoNFT 智能合约发行独特的火山主题 NFT。",
+          "用户可以通过支付 ETH 来铸造具有随机生成色彩方案的 NFT。",
+          "每个 NFT 的图像和元数据均完全存储在链上，通过 Base64 编码确保永久访问。",
+        ],
+      },
+      apollo: {
+        title: "Apollo Protocol",
+        description: [
+          "构建在 Metis 链上的高级 DeFi 协议。虽然是 Titano 的分叉版本，但实现了以下独特功能：",
+          "・动态再基准机制（自动复利机制）：用户钱包余额自动增长",
+          "・动态流动性池：4% 的所有交易自动注入 DEX 流动性",
+          "安全系统：",
+          "・反机器人措施（高频交易限制）",
+          "・鲸鱼限制（大额交易滑点控制）",
+          "・反倾销机制（急跌时自动暂停）",
+        ],
+      },
+      hashtag: {
+        title: "HashTag",
+        description: [
+          "这是一个面向以太坊主网和 Goerli 测试网的交易哈希（txHash）的区块浏览器扩展系统。",
+          "它实现了以下功能：",
+          "・连接钱包的用户可以对交易发布解释性评论的功能",
+          "・社区成员可以对有用评论进行点赞的功能",
+          "・自动获取基本交易信息（时间戳/发送方/接收方/数据等）",
+          "・使用智能合约对评分系统进行链上管理",
+        ],
+      },
+      cryptoTrends: {
+        title: "CryptoTrends 指标",
+        description: [
+          "CryptoTrends 指标是一个强大的加密货币分析工具。",
+          "它连接到主要交易所的实时 K 线数据，进行多维度技术指标（如 RSI、MACD、布林带）计算和深入分析。",
+          "该项目的核心是利用各种预定义的交易策略，智能分析市场动向并预测加密货币的趋势。",
+          "它旨在为交易者提供数据驱动的决策支持，洞察市场先机。",
+        ],
+      },
+    },
+  },
+  metaLabels: {
+    issuer: "颁发机构",
+    issuedAt: "颁发时间",
+    owner: "持有者",
+    contract: "合约地址",
+    network: "区块链网络",
+  },
+  actions: {
+    viewNft: "查看 NFT 详情",
+    verifyTransaction: "验证交易",
+    viewProject: "查看项目",
+    viewWebsite: "查看网站",
+    viewIntroVideo: "查看介绍视频",
+  },
+  contact: {
+    heading: "联系方式",
+  },
+  ui: {
+    languageSwitcher: "语言",
+    close: "关闭",
+  },
+} satisfies Dictionary;
