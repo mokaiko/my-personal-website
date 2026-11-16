@@ -2,33 +2,61 @@
 
 https://mokaiko.vercel.app/
 
-私の個人ホームページを展示しています。このウェブサイトリンクには基本情報が含まれています。
+プロフィール・AI スキル・証明書・プロジェクトを掲載している個人ホームページです。
 
-## 機能特徴
+## 機能
 
-### バージョン1
-
-- ✅ 多言語対応 (日本語、簡体字中国語、英語)
-- ✅ モバイルフレンドリーなデザイン
+- 多言語対応（日本語・簡体字中国語・英語）：`/ja` `/en` `/zh`
+  - `/` にアクセスすると、Cookie（前回選んだ言語）→ ブラウザの言語 → 日本語 の順で振り分けます
+- モバイルフレンドリーなレスポンシブデザイン
+- 証明書・プロジェクト画像の拡大表示
 
 ## 技術スタック
 
-- JavaScript
-- Tailwind CSS
+- Next.js 16（App Router・静的生成）/ React 19
+- TypeScript 6（strict）
+- Tailwind CSS 4
+- ESLint / Prettier / Vitest
 - Vercel デプロイ
+
+## ディレクトリ構成
+
+```
+src/
+  app/[lang]/        ページとレイアウト（言語ごとに静的生成）
+  proxy.ts           言語プレフィックスのないパスをリダイレクト
+  i18n/              言語設定・言語判定・辞書（dictionaries/ja.ts など）
+  content/           言語に依存しないデータ（リンク・画像・配色）
+  components/        UI コンポーネント
+  lib/               小さなユーティリティ
+  assets/            画像
+```
 
 ## 開発
 
+Node.js 22.13 以上が必要です。
+
 ```bash
-# 依存パッケージのインストール
-npm install
-
-# 開発モード
-npm run dev
-
-# ビルド
-npm run build
-
-# 本番モード
-npm start
+npm install          # 依存パッケージのインストール
+npm run dev          # 開発サーバー
+npm run build        # 本番ビルド
+npm start            # 本番モード
+npm run lint         # ESLint
+npm run typecheck    # 型チェック
+npm test             # テスト
+npm run format       # Prettier で整形
 ```
+
+## コンテンツの追加
+
+### プロジェクトを追加する
+
+1. `src/content/types.ts` の `ProjectId` に ID を追加
+2. 画像を `src/assets/` に置き、`src/content/projects.ts` の該当グループに項目を追加
+3. `src/i18n/dictionaries/{ja,en,zh}.ts` の `projects.items` にタイトルと説明を追加（漏れがあると型エラーになります）
+
+### 言語を追加する
+
+1. `src/i18n/config.ts` の `locales`・`htmlLang`・`localeLabels`・`switcherOrder` に追加
+2. `src/proxy.ts` の `matcher` に言語コードを追加（テストで同期をチェックしています）
+3. `src/i18n/dictionaries/` に辞書ファイルを追加し、`src/i18n/get-dictionary.ts` に登録

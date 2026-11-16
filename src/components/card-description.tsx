@@ -5,7 +5,10 @@ export function CardDescription({ lines }: { lines: readonly string[] }) {
   return (
     <div className="flex-1 text-sm leading-relaxed text-gray-600">
       {lines.map((line, index) => (
-        <p key={index} className={isBulletLine(line) ? "-indent-4 pl-4" : undefined}>
+        <p
+          key={index}
+          className={isBulletLine(line) ? "pl-4 -indent-4" : undefined}
+        >
           {line}
         </p>
       ))}

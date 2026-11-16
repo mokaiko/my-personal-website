@@ -6,7 +6,13 @@ type IconProps = SVGProps<SVGSVGElement>;
 
 export function EmailIcon(props: IconProps) {
   return (
-    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" {...props}>
+    <svg
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      {...props}
+    >
       <path
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -51,7 +57,11 @@ export function LocationIcon(props: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+      />
       <path
         strokeLinecap="round"
         strokeLinejoin="round"

@@ -7,19 +7,25 @@ import { zh } from "./zh";
 
 const dictionaries: Record<string, Dictionary> = { ja, en, zh };
 
-describe.each(Object.entries(dictionaries))("%s dictionary", (_locale, dict) => {
-  const items = [...Object.values(dict.certificates.items), ...Object.values(dict.projects.items)];
+describe.each(Object.entries(dictionaries))(
+  "%s dictionary",
+  (_locale, dict) => {
+    const items = [
+      ...Object.values(dict.certificates.items),
+      ...Object.values(dict.projects.items),
+    ];
 
-  it("has trimmed, non-empty description lines", () => {
-    for (const { description } of items) {
-      expect(description.length).toBeGreaterThan(0);
-      for (const line of description) {
-        expect(line).toBe(line.trim());
-        expect(line).not.toBe("");
+    it("has trimmed, non-empty description lines", () => {
+      for (const { description } of items) {
+        expect(description.length).toBeGreaterThan(0);
+        for (const line of description) {
+          expect(line).toBe(line.trim());
+          expect(line).not.toBe("");
+        }
       }
-    }
-  });
-});
+    });
+  },
+);
 
 describe("migrated text", () => {
   it("keeps known strings intact", () => {

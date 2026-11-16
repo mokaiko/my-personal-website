@@ -17,7 +17,8 @@ export function proxy(request: NextRequest) {
   });
 
   const url = request.nextUrl.clone();
-  url.pathname = url.pathname === "/" ? `/${locale}` : `/${locale}${url.pathname}`;
+  url.pathname =
+    url.pathname === "/" ? `/${locale}` : `/${locale}${url.pathname}`;
   return NextResponse.redirect(url);
 }
 

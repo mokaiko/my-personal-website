@@ -37,7 +37,9 @@ export function LanguageSwitcher({ current, label }: LanguageSwitcherProps) {
             aria-current={active ? "page" : undefined}
             onClick={() => rememberLocale(locale)}
             className={`rounded-md px-3 py-1 text-sm font-medium transition-all duration-200 ${
-              active ? "bg-white text-blue-800 shadow-xs" : "text-blue-100 hover:bg-blue-600 hover:text-white"
+              active
+                ? "bg-white text-blue-800 shadow-xs"
+                : "text-blue-100 hover:bg-blue-600 hover:text-white"
             }`}
           >
             {localeLabels[locale]}

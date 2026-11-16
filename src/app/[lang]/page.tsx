@@ -18,7 +18,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
   return (
     <div className="min-h-screen bg-white text-gray-800">
-      <SiteHeader name={dict.profile.name} locale={lang} switcherLabel={dict.ui.languageSwitcher} />
+      <SiteHeader
+        name={dict.profile.name}
+        locale={lang}
+        switcherLabel={dict.ui.languageSwitcher}
+      />
 
       <main className="container mx-auto px-4 pt-24 pb-10">
         <ProfileSection profile={dict.profile} />

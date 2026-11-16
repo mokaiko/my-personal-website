@@ -31,14 +31,19 @@ export async function generateMetadata({
     alternates: {
       canonical: `/${lang}`,
       languages: {
-        ...Object.fromEntries(locales.map((locale) => [htmlLang[locale], `/${locale}`])),
+        ...Object.fromEntries(
+          locales.map((locale) => [htmlLang[locale], `/${locale}`]),
+        ),
         "x-default": "/",
       },
     },
   };
 }
 
-export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
+export default async function RootLayout({
+  children,
+  params,
+}: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
 

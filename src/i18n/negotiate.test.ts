@@ -4,11 +4,15 @@ import { negotiateLocale } from "./negotiate";
 
 describe("negotiateLocale", () => {
   it("prefers a valid locale cookie over Accept-Language", () => {
-    expect(negotiateLocale({ cookie: "zh", acceptLanguage: "en-US,en;q=0.9" })).toBe("zh");
+    expect(
+      negotiateLocale({ cookie: "zh", acceptLanguage: "en-US,en;q=0.9" }),
+    ).toBe("zh");
   });
 
   it("ignores an unsupported cookie value", () => {
-    expect(negotiateLocale({ cookie: "fr", acceptLanguage: "en-US" })).toBe("en");
+    expect(negotiateLocale({ cookie: "fr", acceptLanguage: "en-US" })).toBe(
+      "en",
+    );
   });
 
   it.each([

@@ -6,7 +6,11 @@ import type { Dictionary } from "@/i18n/types";
 import { LocationIcon } from "./icons";
 import { SocialLinks } from "./social-links";
 
-export function ProfileSection({ profile }: { profile: Dictionary["profile"] }) {
+export function ProfileSection({
+  profile,
+}: {
+  profile: Dictionary["profile"];
+}) {
   return (
     <section className="mb-16">
       <div className="flex justify-center">
@@ -30,7 +34,9 @@ export function ProfileSection({ profile }: { profile: Dictionary["profile"] }) 
                 {profile.location}
               </p>
               <p className="mb-1 text-xl text-gray-600">{profile.position}</p>
-              <p className="mb-2 text-xl text-gray-600">{profile.positionSub}</p>
+              <p className="mb-2 text-xl text-gray-600">
+                {profile.positionSub}
+              </p>
             </div>
             <p className="leading-relaxed text-gray-700">{profile.bio}</p>
           </div>

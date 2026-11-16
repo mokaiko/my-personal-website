@@ -17,7 +17,11 @@ interface ZoomableImageProps {
  * The full image is only rendered while open and is served unoptimized,
  * so it keeps its original resolution and on-screen size.
  */
-export function ZoomableImage({ image, borderClassName, closeLabel }: ZoomableImageProps) {
+export function ZoomableImage({
+  image,
+  borderClassName,
+  closeLabel,
+}: ZoomableImageProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const { source, alt } = image;

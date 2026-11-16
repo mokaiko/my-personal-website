@@ -25,7 +25,8 @@ export type ActionId =
   | "viewProject"
   | "viewWebsite"
   | "viewIntroVideo";
-export type MetaLabel = "issuer" | "issuedAt" | "owner" | "contract" | "network";
+export type MetaLabel =
+  "issuer" | "issuedAt" | "owner" | "contract" | "network";
 export type ContactId = "email" | "linkedin" | "github" | "discord";
 
 /** Card color scheme; the class names live in components/showcase-card.tsx. */
@@ -40,7 +41,8 @@ export interface ShowcaseImage {
 }
 
 /** Either a translated action label or fixed text such as "GitHub". */
-export type LinkLabel = { readonly action: ActionId } | { readonly text: string };
+export type LinkLabel =
+  { readonly action: ActionId } | { readonly text: string };
 
 export interface ShowcaseLink {
   readonly href: string;
@@ -71,7 +73,11 @@ export interface ShowcaseGroup<GroupId extends string, Id extends string> {
 
 export type SkillIcon =
   | { readonly kind: "emoji"; readonly value: string }
-  | { readonly kind: "image"; readonly source: ImageSource; readonly unoptimized?: boolean };
+  | {
+      readonly kind: "image";
+      readonly source: ImageSource;
+      readonly unoptimized?: boolean;
+    };
 
 export interface SkillTag {
   readonly name: string;

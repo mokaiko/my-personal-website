@@ -9,7 +9,10 @@ interface NegotiateInput {
 }
 
 /** Picks the locale for a request: valid cookie → Accept-Language → default. Never throws. */
-export function negotiateLocale({ cookie, acceptLanguage }: NegotiateInput): Locale {
+export function negotiateLocale({
+  cookie,
+  acceptLanguage,
+}: NegotiateInput): Locale {
   if (isLocale(cookie)) return cookie;
   if (!acceptLanguage) return defaultLocale;
 
@@ -19,7 +22,9 @@ export function negotiateLocale({ cookie, acceptLanguage }: NegotiateInput): Loc
 
   try {
     // "lookup" truncates tags per RFC 4647: zh-Hant-TW → zh-Hant → zh
-    const matched = match(requested, locales, defaultLocale, { algorithm: "lookup" });
+    const matched = match(requested, locales, defaultLocale, {
+      algorithm: "lookup",
+    });
     return isLocale(matched) ? matched : defaultLocale;
   } catch {
     // Intl.getCanonicalLocales throws on malformed tags such as "*"

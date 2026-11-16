@@ -5,7 +5,10 @@ import claudeAcademyClaudeCode101 from "@/assets/claude-academy-claude-code-101.
 
 import type { CertificateGroupId, CertificateId, ShowcaseGroup } from "./types";
 
-export const certificateGroups: readonly ShowcaseGroup<CertificateGroupId, CertificateId>[] = [
+export const certificateGroups: readonly ShowcaseGroup<
+  CertificateGroupId,
+  CertificateId
+>[] = [
   {
     id: "ai",
     barClassName: "bg-orange-400",
@@ -48,8 +51,14 @@ export const certificateGroups: readonly ShowcaseGroup<CertificateGroupId, Certi
         id: "alchemyU",
         accent: "blue",
         images: [
-          { source: alchemyUCertificate, alt: "Alchemy University EVM Chain Certification" },
-          { source: alchemyUNft, alt: "Alchemy University EVM Chain Certification NFT" },
+          {
+            source: alchemyUCertificate,
+            alt: "Alchemy University EVM Chain Certification",
+          },
+          {
+            source: alchemyUNft,
+            alt: "Alchemy University EVM Chain Certification NFT",
+          },
         ],
         links: [
           {

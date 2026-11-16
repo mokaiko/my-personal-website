@@ -26,12 +26,19 @@ export function ShowcaseSection<GroupId extends string, Id extends string>({
         {groups.map((group) => (
           <div key={group.id}>
             <h3 className="mb-3 flex items-center gap-2 text-base font-semibold text-gray-700">
-              <span className={`inline-block h-4 w-1 rounded-full ${group.barClassName}`} />
+              <span
+                className={`inline-block h-4 w-1 rounded-full ${group.barClassName}`}
+              />
               {groupTitles[group.id]}
             </h3>
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {group.items.map((item) => (
-                <ShowcaseCard key={item.id} item={item} text={texts[item.id]} labels={labels} />
+                <ShowcaseCard
+                  key={item.id}
+                  item={item}
+                  text={texts[item.id]}
+                  labels={labels}
+                />
               ))}
             </div>
           </div>
