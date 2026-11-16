@@ -34,7 +34,7 @@ src/
 
 ## 開発
 
-Node.js 22.13 以上が必要です。
+Node.js 22.13 以上が必要です（開発時は 24 も可）。本番（Vercel）は `package.json` の `engines` で 22.x に固定しています。
 
 ```bash
 npm install          # 依存パッケージのインストール
