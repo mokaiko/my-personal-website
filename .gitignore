@@ -19,3 +19,6 @@ pnpm-debug.log*
 coverage
 .cache
 out
+# TypeScript
+next-env.d.ts
+*.tsbuildinfo
