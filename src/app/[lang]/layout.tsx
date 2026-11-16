@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { htmlLang, isLocale, locales } from "@/i18n/config";
+import { htmlLang, isLocale, locales, ogLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { SITE_URL } from "@/lib/site";
 
@@ -36,6 +36,24 @@ export async function generateMetadata({
         ),
         "x-default": "/",
       },
+    },
+    // The image itself comes from ./opengraph-image.tsx and is merged in by Next.
+    openGraph: {
+      type: "website",
+      url: `/${lang}`,
+      siteName: dict.profile.name,
+      title: dict.meta.title,
+      description: dict.meta.description,
+      locale: ogLocale[lang],
+      alternateLocale: locales
+        .filter((locale) => locale !== lang)
+        .map((locale) => ogLocale[locale]),
+    },
+    // X falls back to og:image; this makes it use the large preview layout.
+    twitter: {
+      card: "summary_large_image",
+      title: dict.meta.title,
+      description: dict.meta.description,
     },
   };
 }

@@ -11,6 +11,13 @@ export const htmlLang: Record<Locale, string> = {
   zh: "zh-CN",
 };
 
+/** Open Graph locale tags (language_TERRITORY). */
+export const ogLocale: Record<Locale, string> = {
+  ja: "ja_JP",
+  en: "en_US",
+  zh: "zh_CN",
+};
+
 /** Text on the language switcher buttons. */
 export const localeLabels: Record<Locale, string> = {
   en: "EN",
