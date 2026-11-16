@@ -51,11 +51,16 @@ describe("migrated text", () => {
     expect(ja.projects.items.tokyoChinese.title).toBe("ぽーたぶる中国料理");
   });
 
-  it("keeps the English page's original alt text and footer", () => {
+  it("keeps the English page's original alt text", () => {
     expect(en.imageAlts.claudeCode101).toBe(
       "Claude Academy - Claude Code 101 Course Completion Badge",
     );
     expect(en.imageAlts.volcano).toBe("Volcano NFT - on-chain generative SVG");
-    expect(en.footer.copyright).toBe("© {year} {name}. All rights reserved.");
+  });
+
+  it("uses a plain copyright line in every language", () => {
+    for (const dict of [ja, en, zh]) {
+      expect(dict.footer.copyright).toBe("© {year} {name}");
+    }
   });
 });

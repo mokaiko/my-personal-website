@@ -234,7 +234,7 @@ export const zh = {
     },
   },
   footer: {
-    copyright: "© {year} {name} 保留所有权利。",
+    copyright: "© {year} {name}",
   },
   formats: {
     metaEntry: "{label}：{value}",

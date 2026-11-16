@@ -235,7 +235,7 @@ export const en = {
     },
   },
   footer: {
-    copyright: "© {year} {name}. All rights reserved.",
+    copyright: "© {year} {name}",
   },
   formats: {
     metaEntry: "{label}: {value}",

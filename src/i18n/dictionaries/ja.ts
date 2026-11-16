@@ -235,7 +235,7 @@ export const ja = {
     },
   },
   footer: {
-    copyright: "© {year} {name} 無断転載を禁じます。",
+    copyright: "© {year} {name}",
   },
   formats: {
     metaEntry: "{label}：{value}",
