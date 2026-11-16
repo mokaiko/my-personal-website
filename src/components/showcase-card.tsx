@@ -1,6 +1,13 @@
-import type { Accent, LinkLabel, ShowcaseItem } from "@/content/types";
+import type {
+  Accent,
+  LinkLabel,
+  MetaEntry,
+  ShowcaseItem,
+} from "@/content/types";
 import type { Dictionary, ShowcaseText } from "@/i18n/types";
 import { externalLinkProps } from "@/lib/external-link";
+import { formatDate } from "@/lib/format";
+import { fillTemplate } from "@/lib/template";
 
 import { CardDescription } from "./card-description";
 import { ImagePlaceholderIcon } from "./icons";
@@ -43,16 +50,29 @@ const PRIMARY_LINK =
 const SECONDARY_LINK =
   "rounded-md border border-gray-300 px-2.5 py-1 text-sm text-gray-600 transition-colors hover:bg-gray-50";
 
-export type ShowcaseLabels = Pick<Dictionary, "actions" | "metaLabels" | "ui">;
+export type ShowcaseLabels = Pick<
+  Dictionary,
+  "actions" | "metaLabels" | "imageAlts" | "formats" | "ui"
+>;
 
 function linkText(label: LinkLabel, actions: Dictionary["actions"]) {
   return "action" in label ? actions[label.action] : label.text;
+}
+
+function metaLine(entry: MetaEntry, labels: ShowcaseLabels, lang: string) {
+  const value = "date" in entry ? formatDate(entry.date, lang) : entry.value;
+  return fillTemplate(labels.formats.metaEntry, {
+    label: labels.metaLabels[entry.label],
+    value,
+  }).join("");
 }
 
 interface ShowcaseCardProps<Id extends string> {
   item: ShowcaseItem<Id>;
   text: ShowcaseText;
   labels: ShowcaseLabels;
+  /** BCP 47 tag used to format dates. */
+  lang: string;
 }
 
 /** Image column on the left, text on the right. Shared by certificates and projects. */
@@ -60,6 +80,7 @@ export function ShowcaseCard<Id extends string>({
   item,
   text,
   labels,
+  lang,
 }: ShowcaseCardProps<Id>) {
   const accent = accentStyles[item.accent];
   const links = item.links ?? [];
@@ -82,8 +103,9 @@ export function ShowcaseCard<Id extends string>({
         ) : (
           item.images.map((image) => (
             <ZoomableImage
-              key={image.source.src}
-              image={image}
+              key={image.id}
+              source={image.source}
+              alt={labels.imageAlts[image.id]}
               borderClassName={accent.image}
               closeLabel={labels.ui.close}
             />
@@ -115,9 +137,7 @@ export function ShowcaseCard<Id extends string>({
         {meta.length > 0 && (
           <div className="mt-3 space-y-0.5 border-t border-gray-100 pt-2.5 text-xs text-gray-400">
             {meta.map((entry) => (
-              <p
-                key={entry.label}
-              >{`${labels.metaLabels[entry.label]}: ${entry.value}`}</p>
+              <p key={entry.label}>{metaLine(entry, labels, lang)}</p>
             ))}
           </div>
         )}

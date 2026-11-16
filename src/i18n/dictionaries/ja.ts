@@ -3,6 +3,8 @@ import type { Dictionary } from "../types";
 export const ja = {
   meta: {
     title: "Mo Kaiko の個人サイト",
+    description:
+      "東京を拠点とする AI アプリケーションエンジニア・ブロックチェーンエンジニア、モウ カイコウのポートフォリオ。AI スキル、証明書、プロジェクトを紹介しています。",
   },
   profile: {
     name: "モウ カイコウ",
@@ -191,6 +193,23 @@ export const ja = {
       },
     },
   },
+  imageAlts: {
+    claudeCode101: "Claude Academy - Claude Code 101 コース修了バッジ",
+    aiCapabilities: "Claude Academy - AI の能力と限界 コース修了バッジ",
+    alchemyUCertificate: "Alchemy University EVM Chain 認定証",
+    alchemyUNft: "Alchemy University EVM Chain 認定 NFT",
+    encode: "Encode グラデュエート証書 NFT",
+    ethereum10Years: "イーサリアム十周年記念 NFT",
+    nyushi: "大学院入試対策 - AI 学習プラットフォーム",
+    firstra: "Firstra - 学習・タスク管理アプリ",
+    integralPractice: "積分実践演習 - 積分演習アプリ",
+    tokyoChinese: "ぽーたぶる中国料理 - 東京の中国料理店ガイド",
+    nitchuGakuin: "日中学院デジタルコレクション",
+    volcano: "火山 NFT - オンチェーンで生成される SVG",
+    apollo: "Apollo Protocol",
+    hashtag: "HashTag - ブロックエクスプローラー拡張",
+    cryptoTrends: "CryptoTrends 指標",
+  },
   metaLabels: {
     issuer: "発行機関",
     issuedAt: "発行日",
@@ -207,6 +226,18 @@ export const ja = {
   },
   contact: {
     heading: "連絡先",
+    labels: {
+      email: "メール",
+      linkedin: "LinkedIn",
+      github: "GitHub",
+      discord: "Discord",
+    },
+  },
+  footer: {
+    copyright: "© {year} {name} 無断転載を禁じます。",
+  },
+  formats: {
+    metaEntry: "{label}：{value}",
   },
   ui: {
     languageSwitcher: "言語",

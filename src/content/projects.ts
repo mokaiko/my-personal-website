@@ -29,7 +29,7 @@ export const projectGroups: readonly ShowcaseGroup<
         images: [
           {
             source: nyushi,
-            alt: "Graduate Entrance Exam Prep - AI study platform",
+            id: "nyushi",
           },
         ],
         links: [
@@ -46,7 +46,7 @@ export const projectGroups: readonly ShowcaseGroup<
         images: [
           {
             source: firstra,
-            alt: "Firstra - learning and task management app",
+            id: "firstra",
           },
         ],
         links: [
@@ -67,7 +67,7 @@ export const projectGroups: readonly ShowcaseGroup<
         images: [
           {
             source: integralPractice,
-            alt: "Integral Practice - integral calculus drill app",
+            id: "integralPractice",
           },
         ],
         links: [
@@ -90,7 +90,7 @@ export const projectGroups: readonly ShowcaseGroup<
         images: [
           {
             source: tokyoChinese,
-            alt: "Tokyo Delicious Chinese Cuisine Complete Guide",
+            id: "tokyoChinese",
           },
         ],
         links: [
@@ -110,9 +110,7 @@ export const projectGroups: readonly ShowcaseGroup<
       {
         id: "nitchuGakuin",
         accent: "violet",
-        images: [
-          { source: nitchuGakuin, alt: "Nitchu Gakuin Digital Collections" },
-        ],
+        images: [{ source: nitchuGakuin, id: "nitchuGakuin" }],
         links: [
           {
             href: "https://nitchu-gakuin-collections-frontend.vercel.app/",
@@ -132,9 +130,7 @@ export const projectGroups: readonly ShowcaseGroup<
       {
         id: "volcano",
         accent: "violet",
-        images: [
-          { source: volcano, alt: "Volcano NFT - on-chain generative SVG" },
-        ],
+        images: [{ source: volcano, id: "volcano" }],
         links: [
           {
             href: "https://github.com/mokaiko/volcano-nft",
@@ -154,7 +150,7 @@ export const projectGroups: readonly ShowcaseGroup<
       {
         id: "apollo",
         accent: "violet",
-        images: [{ source: apollo, alt: "Apollo Protocol" }],
+        images: [{ source: apollo, id: "apollo" }],
         links: [
           {
             href: "https://github.com/0xApolloCrypto",
@@ -170,9 +166,7 @@ export const projectGroups: readonly ShowcaseGroup<
       {
         id: "hashtag",
         accent: "violet",
-        images: [
-          { source: hashtag, alt: "HashTag - block explorer extension" },
-        ],
+        images: [{ source: hashtag, id: "hashtag" }],
         links: [
           {
             href: "https://social-media-block-explorer.vercel.app/",
@@ -188,7 +182,7 @@ export const projectGroups: readonly ShowcaseGroup<
       {
         id: "cryptoTrends",
         accent: "violet",
-        images: [{ source: cryptoTrends, alt: "CryptoTrends Indicators" }],
+        images: [{ source: cryptoTrends, id: "cryptoTrends" }],
         links: [
           {
             href: "https://crypto-trends-indicators.vercel.app/index.html",

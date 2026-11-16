@@ -24,6 +24,19 @@ describe.each(Object.entries(dictionaries))(
         }
       }
     });
+
+    it("has non-empty image alt texts", () => {
+      for (const alt of Object.values(dict.imageAlts)) {
+        expect(alt.trim()).not.toBe("");
+      }
+    });
+
+    it("has templates with all their placeholders", () => {
+      expect(dict.footer.copyright).toContain("{year}");
+      expect(dict.footer.copyright).toContain("{name}");
+      expect(dict.formats.metaEntry).toContain("{label}");
+      expect(dict.formats.metaEntry).toContain("{value}");
+    });
   },
 );
 
@@ -36,5 +49,13 @@ describe("migrated text", () => {
       "🎓 ETHDenver × Encode Club Solidity 训练营第一期毕业认证",
     );
     expect(ja.projects.items.tokyoChinese.title).toBe("ぽーたぶる中国料理");
+  });
+
+  it("keeps the English page's original alt text and footer", () => {
+    expect(en.imageAlts.claudeCode101).toBe(
+      "Claude Academy - Claude Code 101 Course Completion Badge",
+    );
+    expect(en.imageAlts.volcano).toBe("Volcano NFT - on-chain generative SVG");
+    expect(en.footer.copyright).toBe("© {year} {name}. All rights reserved.");
   });
 });

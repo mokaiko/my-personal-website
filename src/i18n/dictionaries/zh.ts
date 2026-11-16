@@ -3,6 +3,8 @@ import type { Dictionary } from "../types";
 export const zh = {
   meta: {
     title: "Mo Kaiko 的个人网站",
+    description:
+      "常驻东京的 AI 应用工程师、区块链工程师 Mo Kaiko 的作品集，介绍 AI 技能、证书与项目。",
   },
   profile: {
     name: "Mo Kaiko",
@@ -190,6 +192,23 @@ export const zh = {
       },
     },
   },
+  imageAlts: {
+    claudeCode101: "Claude Academy - Claude Code 101 课程完成徽章",
+    aiCapabilities: "Claude Academy - AI 能力与局限 课程完成徽章",
+    alchemyUCertificate: "Alchemy University EVM Chain 认证证书",
+    alchemyUNft: "Alchemy University EVM Chain 认证 NFT",
+    encode: "Encode 毕业证书 NFT",
+    ethereum10Years: "以太坊十周年纪念 NFT",
+    nyushi: "大学院入试对策 - AI 学习平台",
+    firstra: "Firstra - 学习与任务管理应用",
+    integralPractice: "积分实战练习 - 积分演练 App",
+    tokyoChinese: "东京美味中国料理大全",
+    nitchuGakuin: "日中学院数字藏品集合",
+    volcano: "火山 NFT - 链上生成的 SVG",
+    apollo: "Apollo Protocol",
+    hashtag: "HashTag - 区块浏览器扩展",
+    cryptoTrends: "CryptoTrends 指标",
+  },
   metaLabels: {
     issuer: "颁发机构",
     issuedAt: "颁发时间",
@@ -206,6 +225,18 @@ export const zh = {
   },
   contact: {
     heading: "联系方式",
+    labels: {
+      email: "邮箱",
+      linkedin: "LinkedIn",
+      github: "GitHub",
+      discord: "Discord",
+    },
+  },
+  footer: {
+    copyright: "© {year} {name} 保留所有权利。",
+  },
+  formats: {
+    metaEntry: "{label}：{value}",
   },
   ui: {
     languageSwitcher: "语言",

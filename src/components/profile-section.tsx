@@ -8,8 +8,10 @@ import { SocialLinks } from "./social-links";
 
 export function ProfileSection({
   profile,
+  contactLabels,
 }: {
   profile: Dictionary["profile"];
+  contactLabels: Dictionary["contact"]["labels"];
 }) {
   return (
     <section className="mb-16">
@@ -23,7 +25,7 @@ export function ProfileSection({
               sizes="(min-width: 768px) 160px, 128px"
               className="mx-auto mb-6 h-32 w-32 rounded-full border-4 border-white object-cover shadow-lg md:h-40 md:w-40"
             />
-            <SocialLinks />
+            <SocialLinks labels={contactLabels} />
           </div>
 
           <div className="max-w-2xl flex-1 text-center lg:text-left">

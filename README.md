@@ -51,9 +51,11 @@ npm run format       # Prettier で整形
 
 ### プロジェクトを追加する
 
-1. `src/content/types.ts` の `ProjectId` に ID を追加
+1. `src/content/types.ts` の `ProjectId` と、画像ごとの `ImageId` に ID を追加
 2. 画像を `src/assets/` に置き、`src/content/projects.ts` の該当グループに項目を追加
-3. `src/i18n/dictionaries/{ja,en,zh}.ts` の `projects.items` にタイトルと説明を追加（漏れがあると型エラーになります）
+3. `src/i18n/dictionaries/{ja,en,zh}.ts` の `projects.items` にタイトルと説明、`imageAlts` に画像の代替テキストを追加（漏れがあると型エラーになります）
+
+日付は `{ label: "issuedAt", date: "2026-08-26" }` のように ISO 形式で書くと、各言語の表記（2026年8月26日 / August 26, 2026）で表示されます。
 
 ### 言語を追加する
 

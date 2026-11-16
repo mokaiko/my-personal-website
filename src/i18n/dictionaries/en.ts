@@ -3,6 +3,8 @@ import type { Dictionary } from "../types";
 export const en = {
   meta: {
     title: "Mo Kaiko's Personal Website",
+    description:
+      "Portfolio of Mo Kaiko, an AI application and blockchain engineer based in Tokyo: AI skills, certificates and projects.",
   },
   profile: {
     name: "Mo Kaiko",
@@ -190,6 +192,24 @@ export const en = {
       },
     },
   },
+  imageAlts: {
+    claudeCode101: "Claude Academy - Claude Code 101 Course Completion Badge",
+    aiCapabilities:
+      "Claude Academy - AI Capabilities and Limitations Course Completion Badge",
+    alchemyUCertificate: "Alchemy University EVM Chain Certification",
+    alchemyUNft: "Alchemy University EVM Chain Certification NFT",
+    encode: "Encode Graduate Certificate NFT",
+    ethereum10Years: "Ten Years Of Ethereum NFT",
+    nyushi: "Graduate Entrance Exam Prep - AI study platform",
+    firstra: "Firstra - learning and task management app",
+    integralPractice: "Integral Practice - integral calculus drill app",
+    tokyoChinese: "Tokyo Delicious Chinese Cuisine Complete Guide",
+    nitchuGakuin: "Nitchu Gakuin Digital Collections",
+    volcano: "Volcano NFT - on-chain generative SVG",
+    apollo: "Apollo Protocol",
+    hashtag: "HashTag - block explorer extension",
+    cryptoTrends: "CryptoTrends Indicators",
+  },
   metaLabels: {
     issuer: "Issuer",
     issuedAt: "Issued",
@@ -206,6 +226,18 @@ export const en = {
   },
   contact: {
     heading: "Contact",
+    labels: {
+      email: "Email",
+      linkedin: "LinkedIn",
+      github: "GitHub",
+      discord: "Discord",
+    },
+  },
+  footer: {
+    copyright: "© {year} {name}. All rights reserved.",
+  },
+  formats: {
+    metaEntry: "{label}: {value}",
   },
   ui: {
     languageSwitcher: "Language",

@@ -28,6 +28,23 @@ export type ActionId =
 export type MetaLabel =
   "issuer" | "issuedAt" | "owner" | "contract" | "network";
 export type ContactId = "email" | "linkedin" | "github" | "discord";
+/** One per showcase image; the translated alt text lives in the dictionary under `imageAlts`. */
+export type ImageId =
+  | "claudeCode101"
+  | "aiCapabilities"
+  | "alchemyUCertificate"
+  | "alchemyUNft"
+  | "encode"
+  | "ethereum10Years"
+  | "nyushi"
+  | "firstra"
+  | "integralPractice"
+  | "tokyoChinese"
+  | "nitchuGakuin"
+  | "volcano"
+  | "apollo"
+  | "hashtag"
+  | "cryptoTrends";
 
 /** Card color scheme; the class names live in components/showcase-card.tsx. */
 export type Accent = "orange" | "blue" | "rose" | "emerald" | "violet";
@@ -36,8 +53,8 @@ export type Accent = "orange" | "blue" | "rose" | "emerald" | "violet";
 export type ImageSource = Pick<StaticImageData, "src" | "width" | "height">;
 
 export interface ShowcaseImage {
+  readonly id: ImageId;
   readonly source: ImageSource;
-  readonly alt: string;
 }
 
 /** Either a translated action label or fixed text such as "GitHub". */
@@ -50,10 +67,10 @@ export interface ShowcaseLink {
   readonly primary?: boolean;
 }
 
-export interface MetaEntry {
-  readonly label: MetaLabel;
-  readonly value: string;
-}
+/** A fixed value (addresses, names) or a calendar date formatted per locale. */
+export type MetaEntry =
+  | { readonly label: MetaLabel; readonly value: string }
+  | { readonly label: MetaLabel; /** YYYY-MM-DD */ readonly date: string };
 
 export interface ShowcaseItem<Id extends string> {
   readonly id: Id;
@@ -89,8 +106,8 @@ export interface SkillGroup {
   readonly tags: readonly SkillTag[];
 }
 
+/** The visible label comes from the dictionary (`contact.labels`). */
 export interface Contact {
   readonly id: ContactId;
-  readonly label: string;
   readonly href: string;
 }

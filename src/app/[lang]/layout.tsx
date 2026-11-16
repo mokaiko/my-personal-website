@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import { htmlLang, isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { SITE_DESCRIPTION, SITE_URL } from "@/lib/site";
+import { SITE_URL } from "@/lib/site";
 
 import "../globals.css";
 
@@ -25,7 +25,7 @@ export async function generateMetadata({
   return {
     metadataBase: new URL(SITE_URL),
     title: dict.meta.title,
-    description: SITE_DESCRIPTION,
+    description: dict.meta.description,
     robots: { index: false, follow: false },
     icons: { icon: { url: "/favicon.svg", type: "image/svg+xml" } },
     alternates: {

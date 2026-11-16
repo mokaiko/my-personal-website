@@ -9,6 +9,8 @@ interface ShowcaseSectionProps<GroupId extends string, Id extends string> {
   groupTitles: Readonly<Record<GroupId, string>>;
   texts: Readonly<Record<Id, ShowcaseText>>;
   labels: ShowcaseLabels;
+  /** BCP 47 tag used to format dates. */
+  lang: string;
 }
 
 /** A section of grouped cards, e.g. certificates (AI / NFT) or projects (edu / life / web3). */
@@ -18,6 +20,7 @@ export function ShowcaseSection<GroupId extends string, Id extends string>({
   groupTitles,
   texts,
   labels,
+  lang,
 }: ShowcaseSectionProps<GroupId, Id>) {
   return (
     <section className="mb-16">
@@ -38,6 +41,7 @@ export function ShowcaseSection<GroupId extends string, Id extends string>({
                   item={item}
                   text={texts[item.id]}
                   labels={labels}
+                  lang={lang}
                 />
               ))}
             </div>

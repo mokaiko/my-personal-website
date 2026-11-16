@@ -19,12 +19,12 @@ export const certificateGroups: readonly ShowcaseGroup<
         images: [
           {
             source: claudeAcademyClaudeCode101,
-            alt: "Claude Academy - Claude Code 101 Course Completion Badge",
+            id: "claudeCode101",
           },
         ],
         meta: [
           { label: "issuer", value: "Claude Academy" },
-          { label: "issuedAt", value: "2026-08-26" },
+          { label: "issuedAt", date: "2026-08-26" },
         ],
       },
       {
@@ -33,12 +33,12 @@ export const certificateGroups: readonly ShowcaseGroup<
         images: [
           {
             source: claudeAcademyAiCapabilities,
-            alt: "Claude Academy - AI Capabilities and Limitations Course Completion Badge",
+            id: "aiCapabilities",
           },
         ],
         meta: [
           { label: "issuer", value: "Claude Academy" },
-          { label: "issuedAt", value: "2026-08-27" },
+          { label: "issuedAt", date: "2026-08-27" },
         ],
       },
     ],
@@ -53,11 +53,11 @@ export const certificateGroups: readonly ShowcaseGroup<
         images: [
           {
             source: alchemyUCertificate,
-            alt: "Alchemy University EVM Chain Certification",
+            id: "alchemyUCertificate",
           },
           {
             source: alchemyUNft,
-            alt: "Alchemy University EVM Chain Certification NFT",
+            id: "alchemyUNft",
           },
         ],
         links: [
@@ -87,7 +87,7 @@ export const certificateGroups: readonly ShowcaseGroup<
               width: 1000,
               height: 1000,
             },
-            alt: "Encode Graduate Certificate NFT",
+            id: "encode",
           },
         ],
         links: [
@@ -117,7 +117,7 @@ export const certificateGroups: readonly ShowcaseGroup<
               width: 1000,
               height: 1000,
             },
-            alt: "Ten Years Of Ethereum NFT",
+            id: "ethereum10Years",
           },
         ],
         links: [

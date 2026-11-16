@@ -3,10 +3,11 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 
-import type { ShowcaseImage } from "@/content/types";
+import type { ImageSource } from "@/content/types";
 
 interface ZoomableImageProps {
-  image: ShowcaseImage;
+  source: ImageSource;
+  alt: string;
   borderClassName: string;
   closeLabel: string;
 }
@@ -18,13 +19,13 @@ interface ZoomableImageProps {
  * so it keeps its original resolution and on-screen size.
  */
 export function ZoomableImage({
-  image,
+  source,
+  alt,
   borderClassName,
   closeLabel,
 }: ZoomableImageProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
-  const { source, alt } = image;
 
   const show = () => {
     setOpen(true);
