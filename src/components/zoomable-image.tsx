@@ -66,6 +66,8 @@ export function ZoomableImage({
                 height={source.height}
                 alt={alt}
                 unoptimized
+                // Rendered only after the user opens the dialog, so load it right away
+                loading="eager"
                 className="h-auto max-h-[80vh] w-full max-w-[90vw] rounded-lg shadow-2xl"
               />
               <button
