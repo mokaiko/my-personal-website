@@ -241,5 +241,7 @@ export const zh = {
   ui: {
     languageSwitcher: "语言",
     close: "关闭",
+    showMore: "展开全文",
+    showLess: "收起",
   },
 } satisfies Dictionary;

@@ -242,5 +242,7 @@ export const en = {
   ui: {
     languageSwitcher: "Language",
     close: "Close",
+    showMore: "Show more",
+    showLess: "Show less",
   },
 } satisfies Dictionary;

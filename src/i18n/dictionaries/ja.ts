@@ -242,5 +242,7 @@ export const ja = {
   ui: {
     languageSwitcher: "言語",
     close: "閉じる",
+    showMore: "続きを読む",
+    showLess: "折りたたむ",
   },
 } satisfies Dictionary;

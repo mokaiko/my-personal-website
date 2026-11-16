@@ -117,7 +117,11 @@ export function ShowcaseCard<Id extends string>({
         <h4 className="mb-1.5 text-base leading-snug font-semibold text-gray-800">
           {text.title}
         </h4>
-        <CardDescription lines={text.description} />
+        <CardDescription
+          lines={text.description}
+          showMoreLabel={labels.ui.showMore}
+          showLessLabel={labels.ui.showLess}
+        />
 
         {links.length > 0 && (
           <div className="mt-3 flex flex-wrap items-center gap-1.5">

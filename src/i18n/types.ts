@@ -55,6 +55,13 @@ export interface Dictionary {
     /** One line under a card, e.g. "Issued: …". Placeholders: {label} and {value}. */
     readonly metaEntry: string;
   };
-  /** Accessible labels that are not visible text. */
-  readonly ui: { readonly languageSwitcher: string; readonly close: string };
+  readonly ui: {
+    /** Accessible name of the language switcher (not visible). */
+    readonly languageSwitcher: string;
+    /** Accessible name of the image preview's close button (not visible). */
+    readonly close: string;
+    /** Toggle for card descriptions that are collapsed on phones. */
+    readonly showMore: string;
+    readonly showLess: string;
+  };
 }
