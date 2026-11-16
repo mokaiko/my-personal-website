@@ -138,10 +138,6 @@ export const projectGroups: readonly ShowcaseGroup<
             primary: true,
           },
           {
-            href: "https://testnet.rarible.com/collection/0x37d272B8d4f844c29eB05C5ABC8271E8f22cFeA3/activity",
-            label: { action: "viewNft" },
-          },
-          {
             href: "https://youtu.be/g_ULDhqWbtY",
             label: { action: "viewIntroVideo" },
           },
