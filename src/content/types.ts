@@ -1,6 +1,6 @@
 import type { StaticImageData } from "next/image";
 
-export type SkillGroupId = "llm" | "tools" | "ml";
+export type SkillGroupId = "llm" | "tools" | "ml" | "web3";
 export type CertificateGroupId = "ai" | "nft";
 export type CertificateId =
   | "claudeCode101"
@@ -101,8 +101,12 @@ export interface SkillTag {
   readonly icon: SkillIcon;
 }
 
+/** Skill card color scheme; the class names live in components/skills-section.tsx. */
+export type SkillAccent = "indigo" | "violet";
+
 export interface SkillGroup {
   readonly id: SkillGroupId;
+  readonly accent: SkillAccent;
   readonly tags: readonly SkillTag[];
 }
 

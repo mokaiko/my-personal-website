@@ -14,11 +14,12 @@ export const en = {
     bio: "AI application engineer focused on LLM-powered products and autonomous agents. Blockchain engineer specializing in Web3, NFT and smart contract development.",
   },
   skills: {
-    heading: "AI Skills",
+    heading: "Skills",
     groups: {
       llm: "LLM Application Development",
       tools: "AI Development Tools",
       ml: "Machine Learning Basics",
+      web3: "Blockchain / Web3 Development",
     },
   },
   certificates: {

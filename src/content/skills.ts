@@ -14,6 +14,7 @@ function remoteIcon(src: string): SkillIcon {
 export const skillGroups: readonly SkillGroup[] = [
   {
     id: "llm",
+    accent: "indigo",
     tags: [
       { name: "Claude API / OpenAI API", icon: { kind: "emoji", value: "🔌" } },
       { name: "Agent / Tool Use", icon: { kind: "emoji", value: "🤖" } },
@@ -22,6 +23,7 @@ export const skillGroups: readonly SkillGroup[] = [
   },
   {
     id: "tools",
+    accent: "indigo",
     tags: [
       {
         name: "Claude Code",
@@ -49,6 +51,18 @@ export const skillGroups: readonly SkillGroup[] = [
   },
   {
     id: "ml",
+    accent: "indigo",
     tags: [{ name: "Machine Learning", icon: { kind: "emoji", value: "🧠" } }],
+  },
+  {
+    id: "web3",
+    accent: "violet",
+    tags: [
+      { name: "Solidity", icon: { kind: "emoji", value: "📜" } },
+      { name: "Hardhat / Foundry", icon: { kind: "emoji", value: "🛠️" } },
+      { name: "ERC-20 / 721 / 1155", icon: { kind: "emoji", value: "🪙" } },
+      { name: "Upgradeable (UUPS)", icon: { kind: "emoji", value: "🔄" } },
+      { name: "EVM / Layer 2", icon: { kind: "emoji", value: "⛓️" } },
+    ],
   },
 ];

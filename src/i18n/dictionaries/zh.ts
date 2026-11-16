@@ -14,11 +14,12 @@ export const zh = {
     bio: "专注于 LLM 应用产品与自主 Agent 开发的 AI 应用工程师。同时也是专注于 Web3、NFT、智能合约开发的区块链工程师。",
   },
   skills: {
-    heading: "AI 技能",
+    heading: "技能",
     groups: {
       llm: "LLM 应用开发",
       tools: "AI 开发工具",
       ml: "机器学习基础",
+      web3: "区块链 / Web3 开发",
     },
   },
   certificates: {

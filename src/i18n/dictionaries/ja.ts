@@ -15,11 +15,12 @@ export const ja = {
     bio: "LLM を活用したプロダクトと自律エージェント開発に注力する AI アプリケーションエンジニア。また、Web3・NFT・スマートコントラクト開発に特化したブロックチェーンエンジニアでもある。",
   },
   skills: {
-    heading: "AI スキル",
+    heading: "スキル",
     groups: {
       llm: "LLM アプリケーション開発",
       tools: "AI 開発ツール",
       ml: "機械学習基礎",
+      web3: "ブロックチェーン / Web3 開発",
     },
   },
   certificates: {
