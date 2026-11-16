@@ -22,7 +22,6 @@ export function SkillTagBadge({ tag, className }: SkillTagBadgeProps) {
           width={icon.source.width}
           height={icon.source.height}
           sizes="16px"
-          unoptimized={icon.unoptimized}
           alt=""
           aria-hidden="true"
           className="h-4 w-4 shrink-0 object-contain"

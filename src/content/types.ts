@@ -90,11 +90,7 @@ export interface ShowcaseGroup<GroupId extends string, Id extends string> {
 
 export type SkillIcon =
   | { readonly kind: "emoji"; readonly value: string }
-  | {
-      readonly kind: "image";
-      readonly source: ImageSource;
-      readonly unoptimized?: boolean;
-    };
+  | { readonly kind: "image"; readonly source: ImageSource };
 
 export interface SkillTag {
   readonly name: string;
@@ -110,8 +106,13 @@ export interface SkillGroup {
   readonly tags: readonly SkillTag[];
 }
 
-/** The visible label comes from the dictionary (`contact.labels`). */
-export interface Contact {
-  readonly id: ContactId;
-  readonly href: string;
-}
+/**
+ * The visible label comes from the dictionary (`contact.labels`). The email address is
+ * kept in parts and only joined in the browser (see components/email-link.tsx).
+ */
+export type Contact =
+  | { readonly id: Exclude<ContactId, "email">; readonly href: string }
+  | {
+      readonly id: "email";
+      readonly email: { readonly user: string; readonly domain: string };
+    };

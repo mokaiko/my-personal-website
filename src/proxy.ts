@@ -11,6 +11,12 @@ import { negotiateLocale } from "@/i18n/negotiate";
  * through the proxy and would otherwise overwrite it.
  */
 export function proxy(request: NextRequest) {
+  // Only navigations get a locale. Other requests pass through untouched, e.g. Vercel Web
+  // Analytics POSTing page views to /<random-path>/view, a path the matcher cannot know.
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return NextResponse.next();
+  }
+
   const locale = negotiateLocale({
     cookie: request.cookies.get(LOCALE_COOKIE)?.value,
     acceptLanguage: request.headers.get("accept-language"),

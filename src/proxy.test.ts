@@ -39,6 +39,26 @@ describe("proxy redirect", () => {
     const response = proxy(request("/foo?x=1", { "accept-language": "en" }));
     expect(getRedirectUrl(response)).toBe(`${BASE}/en/foo?x=1`);
   });
+
+  it("redirects HEAD requests like GET", () => {
+    const response = proxy(
+      new NextRequest(new URL("/", BASE), {
+        method: "HEAD",
+        headers: { "accept-language": "en" },
+      }),
+    );
+    expect(getRedirectUrl(response)).toBe(`${BASE}/en`);
+  });
+
+  // Vercel Web Analytics posts page views to /<random-path>/view, which the matcher
+  // cannot exclude in advance; only navigations should be redirected.
+  it.each(["POST", "PUT", "OPTIONS"])("lets %s requests through", (method) => {
+    const response = proxy(
+      new NextRequest(new URL("/a1b2c3/view", BASE), { method }),
+    );
+    expect(getRedirectUrl(response)).toBeNull();
+    expect(response.headers.get("x-middleware-next")).toBe("1");
+  });
 });
 
 describe("proxy matcher", () => {

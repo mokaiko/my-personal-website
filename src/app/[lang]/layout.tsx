@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -67,7 +68,11 @@ export default async function RootLayout({
 
   return (
     <html lang={htmlLang[lang]}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Cookieless page-view counts; only sends data on Vercel production. */}
+        <Analytics />
+      </body>
     </html>
   );
 }

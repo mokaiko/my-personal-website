@@ -1,15 +1,9 @@
 import deepseekHarness from "@/assets/deepseek-harness.png";
+import claudeCode from "@/assets/skill-claude-code.png";
+import codex from "@/assets/skill-codex.png";
+import openCode from "@/assets/skill-opencode.png";
 
-import type { SkillGroup, SkillIcon } from "./types";
-
-/** Third-party favicons shown at 16px are served as-is; optimizing them gains nothing. */
-function remoteIcon(src: string): SkillIcon {
-  return {
-    kind: "image",
-    source: { src, width: 16, height: 16 },
-    unoptimized: true,
-  };
-}
+import type { SkillGroup } from "./types";
 
 export const skillGroups: readonly SkillGroup[] = [
   {
@@ -25,24 +19,9 @@ export const skillGroups: readonly SkillGroup[] = [
     id: "tools",
     accent: "indigo",
     tags: [
-      {
-        name: "Claude Code",
-        icon: remoteIcon(
-          "https://cdn.prod.website-files.com/6889473510b50328dbb70ae6/689f4a9aff1f63fde75cf733_favicon.png",
-        ),
-      },
-      {
-        name: "Codex",
-        icon: remoteIcon(
-          "https://avatars.githubusercontent.com/u/14957082?s=48&v=4",
-        ),
-      },
-      {
-        name: "OpenCode",
-        icon: remoteIcon(
-          "https://avatars.githubusercontent.com/in/1549082?v=4&size=40",
-        ),
-      },
+      { name: "Claude Code", icon: { kind: "image", source: claudeCode } },
+      { name: "Codex", icon: { kind: "image", source: codex } },
+      { name: "OpenCode", icon: { kind: "image", source: openCode } },
       {
         name: "DeepSeek Harness",
         icon: { kind: "image", source: deepseekHarness },

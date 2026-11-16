@@ -30,7 +30,7 @@ export function ProfileSection({
 
           <div className="max-w-2xl flex-1 text-center lg:text-left">
             <div className="mb-8">
-              <h2 className="mb-4 text-4xl font-bold">{profile.name}</h2>
+              <h1 className="mb-4 text-4xl font-bold">{profile.name}</h1>
               <p className="mb-6 flex items-center justify-center text-lg text-gray-500 lg:justify-start">
                 <LocationIcon className="mr-2 h-5 w-5" />
                 {profile.location}

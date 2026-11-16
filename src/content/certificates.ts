@@ -2,6 +2,8 @@ import alchemyUCertificate from "@/assets/alchemy-u-certificate.png";
 import alchemyUNft from "@/assets/alchemy-u-nft.webp";
 import claudeAcademyAiCapabilities from "@/assets/claude-academy-ai-capabilities.png";
 import claudeAcademyClaudeCode101 from "@/assets/claude-academy-claude-code-101.png";
+import encodeNft from "@/assets/nft-encode.jpg";
+import ethereum10YearsNft from "@/assets/nft-ethereum-10-years.jpg";
 
 import type { CertificateGroupId, CertificateId, ShowcaseGroup } from "./types";
 
@@ -80,16 +82,7 @@ export const certificateGroups: readonly ShowcaseGroup<
       {
         id: "encode",
         accent: "blue",
-        images: [
-          {
-            source: {
-              src: "https://i2.seadn.io/polygon/0xdbf2138593aec61d55d86e80b8ed86d7b9ba51f5/8516d699437d9155e2639696991b9b/da8516d699437d9155e2639696991b9b.jpeg?w=1000",
-              width: 1000,
-              height: 1000,
-            },
-            id: "encode",
-          },
-        ],
+        images: [{ source: encodeNft, id: "encode" }],
         links: [
           {
             href: "https://opensea.io/item/polygon/0xdbf2138593aec61d55d86e80b8ed86d7b9ba51f5/1371",
@@ -110,16 +103,7 @@ export const certificateGroups: readonly ShowcaseGroup<
       {
         id: "ethereum10Years",
         accent: "blue",
-        images: [
-          {
-            source: {
-              src: "https://i2.seadn.io/ethereum/0x26d85a13212433fe6a8381969c2b0db390a0b0ae/8497cf59a89f826df103db2bae50d4/3f8497cf59a89f826df103db2bae50d4.png?w=1000",
-              width: 1000,
-              height: 1000,
-            },
-            id: "ethereum10Years",
-          },
-        ],
+        images: [{ source: ethereum10YearsNft, id: "ethereum10Years" }],
         links: [
           {
             href: "https://opensea.io/item/ethereum/0x26d85a13212433fe6a8381969c2b0db390a0b0ae/602055",
