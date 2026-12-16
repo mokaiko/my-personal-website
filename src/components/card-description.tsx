@@ -12,8 +12,9 @@ interface CardDescriptionProps {
 
 /**
  * One <p> per line; bullet lines get a hanging indent so wrapped text aligns.
- * On phones (below the `sm` breakpoint) the text is clamped to four lines with a
- * toggle; from `sm` up it is always shown in full and the toggle is hidden.
+ * The text is clamped with a Show more / Show less toggle so cards of different
+ * lengths line up: four lines on phones, six from the `sm` breakpoint up, where the
+ * cards sit side by side in a grid. The toggle appears only when text is cut off.
  */
 export function CardDescription({
   lines,
@@ -55,7 +56,7 @@ export function CardDescription({
         id={id}
         ref={textRef}
         className={`scroll-mt-24 text-sm leading-relaxed text-gray-600 ${
-          expanded ? "" : "line-clamp-4 sm:line-clamp-none"
+          expanded ? "" : "line-clamp-4 sm:line-clamp-6"
         }`}
       >
         {lines.map((line, index) => (
@@ -73,7 +74,7 @@ export function CardDescription({
           aria-expanded={expanded}
           aria-controls={id}
           onClick={toggle}
-          className="mt-1 text-sm font-medium text-blue-600 hover:text-blue-700 sm:hidden"
+          className="mt-1 text-sm font-medium text-blue-600 hover:text-blue-700"
         >
           {expanded ? showLessLabel : showMoreLabel}
         </button>
