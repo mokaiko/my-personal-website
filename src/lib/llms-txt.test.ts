@@ -21,7 +21,7 @@ describe("buildLlmsTxt", () => {
 
   it("links every language page", () => {
     for (const locale of ["en", "ja", "zh"]) {
-      expect(text).toContain(`(https://mokaiko.vercel.app/${locale})`);
+      expect(text).toContain(`(https://mokaiko.com/${locale})`);
     }
   });
 

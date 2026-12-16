@@ -10,7 +10,7 @@ import {
   serializeJsonLd,
 } from "./structured-data";
 
-const IMAGE = "https://mokaiko.vercel.app/_next/static/media/me.png";
+const IMAGE = "https://mokaiko.com/_next/static/media/me.png";
 
 function nodes(data: Record<string, unknown>) {
   return data["@graph"] as Record<string, unknown>[];
@@ -28,7 +28,7 @@ describe("buildProfileJsonLd", () => {
 
   it("describes a profile page about one person", () => {
     const page = only(data, "ProfilePage");
-    expect(page.url).toBe("https://mokaiko.vercel.app/en");
+    expect(page.url).toBe("https://mokaiko.com/en");
     expect(page.inLanguage).toBe("en");
     expect(page.mainEntity).toEqual({ "@id": PERSON_ID });
   });
@@ -63,8 +63,7 @@ describe("buildProfileJsonLd", () => {
     expect(projects).toHaveLength(projectCount);
 
     const app = projects.find(
-      (node) =>
-        node["@id"] === "https://mokaiko.vercel.app/en#project-gaimenKirikae",
+      (node) => node["@id"] === "https://mokaiko.com/en#project-gaimenKirikae",
     );
     expect(app).toMatchObject({
       "@type": "MobileApplication",

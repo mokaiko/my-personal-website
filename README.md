@@ -1,6 +1,6 @@
 # 私の個人ホームページ
 
-https://mokaiko.vercel.app/
+https://mokaiko.com/
 
 プロフィール・AI スキル・証明書・プロジェクトを掲載している個人ホームページです。
 

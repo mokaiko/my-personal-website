@@ -1,6 +1,6 @@
 import { htmlLang, locales } from "@/i18n/config";
 
-export const SITE_URL = "https://mokaiko.vercel.app";
+export const SITE_URL = "https://mokaiko.com";
 
 /**
  * hreflang targets for every language page plus x-default ("/", which redirects to the

@@ -14,7 +14,7 @@ describe("alternateLanguages", () => {
 
   it("makes them absolute when given the site URL", () => {
     expect(alternateLanguages(SITE_URL)["zh-CN"]).toBe(
-      "https://mokaiko.vercel.app/zh",
+      "https://mokaiko.com/zh",
     );
   });
 });
