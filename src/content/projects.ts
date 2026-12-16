@@ -3,6 +3,7 @@ import type { StaticImageData } from "next/image";
 import apollo from "@/assets/project-apollo.webp";
 import cryptoTrends from "@/assets/project-cryptotrends.webp";
 import firstra from "@/assets/project-firstra.webp";
+import gaimenKirikae from "@/assets/project-gaimen-kirikae.webp";
 import hashtag from "@/assets/project-hashtag.webp";
 import integralPractice from "@/assets/project-integral-practice.webp";
 import nitchuGakuin from "@/assets/project-nitchu-gakuin.webp";
@@ -84,6 +85,23 @@ export const projectGroups: readonly ShowcaseGroup<
     id: "life",
     barClassName: "bg-emerald-400",
     items: [
+      {
+        id: "gaimenKirikae",
+        accent: "emerald",
+        images: [
+          {
+            source: gaimenKirikae,
+            id: "gaimenKirikae",
+          },
+        ],
+        links: [
+          {
+            href: "https://apps.apple.com/jp/app/%E5%A4%96%E5%85%8D%E5%88%87%E6%9B%BF/id6844368329",
+            label: { text: "App Store" },
+            primary: true,
+          },
+        ],
+      },
       {
         id: "tokyoChinese",
         accent: "emerald",

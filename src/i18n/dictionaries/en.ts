@@ -131,6 +131,19 @@ export const en = {
           "・5 languages: JA / EN / ZH-CN / ZH-HANT / KO",
         ],
       },
+      gaimenKirikae: {
+        title: "Gaimen Kirikae - Foreign Driver's License Conversion",
+        description: [
+          "An iOS app for foreign residents converting an overseas driver's license into a Japanese one (gaimen kirikae) — what to do and what to bring at each step, from the eligibility check to the new license.",
+          "・My procedure: steps in order — eligibility → documents → booking → application day & knowledge test → driving test — with a document checklist for your nationality (Tokyo for now)",
+          "・Knowledge test: 1,800+ true/false questions based on the official Rules of the Road, practised chapter by chapter",
+          "・Mock exams in the real format: 50 questions, 30 minutes, 45 correct to pass",
+          "・Every question shows the rulebook's original text, so a translation can be checked against the Japanese",
+          "・Driving test: course maps and step-by-step routes for the Samezu and Fuchu test centers, common deductions, and the Japanese instructions examiners use",
+          "・UI in 16 languages; questions in 8 languages",
+          "・No sign-up, no ads, data stays on the device; free download with a one-time Pro purchase",
+        ],
+      },
       tokyoChinese: {
         title: "Tokyo Delicious Chinese Cuisine Complete Guide",
         description: [
@@ -204,6 +217,7 @@ export const en = {
     nyushi: "Graduate Entrance Exam Prep - AI study platform",
     firstra: "Firstra - learning and task management app",
     integralPractice: "Integral Practice - integral calculus drill app",
+    gaimenKirikae: "Gaimen Kirikae - driver's license conversion app",
     tokyoChinese: "Tokyo Delicious Chinese Cuisine Complete Guide",
     nitchuGakuin: "Nitchu Gakuin Digital Collections",
     volcano: "Volcano NFT - on-chain generative SVG",
