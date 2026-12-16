@@ -45,16 +45,15 @@ export default async function OpenGraphImage({
   const { profile } = await getDictionary(locale);
 
   const family = fontFamily[locale];
-  const allText = [
+  const regularText = [profile.positionSub, profile.location, domain].join("");
+  const boldText = [
     profile.name,
     profile.position,
-    profile.positionSub,
-    profile.location,
-    domain,
+    profile.positionBadge.abbr,
   ].join("");
   const [regular, bold] = await Promise.all([
-    loadGoogleFont(family, 400, allText),
-    loadGoogleFont(family, 700, profile.name),
+    loadGoogleFont(family, 400, regularText),
+    loadGoogleFont(family, 700, boldText),
   ]);
 
   return new ImageResponse(
@@ -102,8 +101,34 @@ export default async function OpenGraphImage({
           <div style={{ fontSize: 80, fontWeight: 700, color: "#1f2937" }}>
             {profile.name}
           </div>
-          <div style={{ fontSize: 40, color: "#4338ca" }}>
-            {profile.position}
+          {/* Same as the page: main role in the header blue, then the badge pill */}
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              columnGap: 18,
+              rowGap: 8,
+            }}
+          >
+            <div style={{ fontSize: 40, fontWeight: 700, color: "#1e40af" }}>
+              {profile.position}
+            </div>
+            <div
+              style={{
+                display: "flex",
+                padding: "2px 16px",
+                fontSize: 26,
+                fontWeight: 700,
+                letterSpacing: 1,
+                color: "#1d4ed8",
+                background: "#eff6ff",
+                border: "2px solid #bfdbfe",
+                borderRadius: 999,
+              }}
+            >
+              {profile.positionBadge.abbr}
+            </div>
           </div>
           <div style={{ fontSize: 28, color: "#4b5563", lineHeight: 1.4 }}>
             {profile.positionSub}

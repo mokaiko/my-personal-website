@@ -21,9 +21,14 @@ export interface Dictionary {
   readonly profile: {
     readonly name: string;
     readonly location: string;
+    /** Main role, shown large with the badge after it. */
     readonly position: string;
+    /** A short pill after the main role; `full` is its expansion (tooltip). */
+    readonly positionBadge: { readonly abbr: string; readonly full: string };
+    /** Second role, shown smaller under the main one. */
     readonly positionSub: string;
-    readonly bio: string;
+    /** One entry per paragraph. */
+    readonly bio: readonly string[];
   };
   readonly skills: {
     readonly heading: string;

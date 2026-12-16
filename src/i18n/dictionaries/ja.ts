@@ -4,15 +4,18 @@ export const ja = {
   meta: {
     title: "Mo Kaiko の個人サイト",
     description:
-      "東京を拠点とする AI アプリケーションエンジニア・ブロックチェーンエンジニア、モウ カイコウのポートフォリオ。AI スキル、証明書、プロジェクトを紹介しています。",
+      "東京を拠点とする AI 導入・開発エンジニア（FDE）・ブロックチェーンエンジニア、モウ カイコウのポートフォリオ。AI スキル、証明書、プロジェクトを紹介しています。",
   },
   profile: {
     name: "モウ カイコウ",
     location: "日本東京都新宿区",
-    position: "AI アプリケーションエンジニア",
-    positionSub:
-      "ブロックチェーン・Web3・スマートコントラクト・Solidity 開発者",
-    bio: "LLM を活用したプロダクトと自律エージェント開発に注力する AI アプリケーションエンジニア。また、Web3・NFT・スマートコントラクト開発に特化したブロックチェーンエンジニアでもある。",
+    position: "AI 導入・開発エンジニア",
+    positionBadge: { abbr: "FDE", full: "Forward Deployed Engineer" },
+    positionSub: "ブロックチェーン・Web3 エンジニア",
+    bio: [
+      "LLM を活用したプロダクトと自律エージェント開発に注力する AI アプリケーションエンジニア。FDE（Forward Deployed Engineer）として顧客の現場に入り込み、要件整理・PoC から本番運用まで AI 導入を一気通貫で支援する。",
+      "ブロックチェーンエンジニアとして、Web3・NFT・スマートコントラクト開発にも携わる。",
+    ],
   },
   skills: {
     heading: "スキル",

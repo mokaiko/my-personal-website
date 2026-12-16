@@ -4,14 +4,18 @@ export const en = {
   meta: {
     title: "Mo Kaiko's Personal Website",
     description:
-      "Portfolio of Mo Kaiko, an AI application and blockchain engineer based in Tokyo: AI skills, certificates and projects.",
+      "Portfolio of Mo Kaiko, an applied AI engineer (FDE) and blockchain engineer based in Tokyo: AI skills, certificates and projects.",
   },
   profile: {
     name: "Mo Kaiko",
     location: "Shinjuku, Tokyo, Japan",
-    position: "AI Application Engineer",
-    positionSub: "Blockchain, Web3, Smart Contract, Solidity Developer",
-    bio: "AI application engineer focused on LLM-powered products and autonomous agents. Blockchain engineer specializing in Web3, NFT and smart contract development.",
+    position: "Applied AI Engineer",
+    positionBadge: { abbr: "FDE", full: "Forward Deployed Engineer" },
+    positionSub: "Blockchain & Web3 Engineer",
+    bio: [
+      "AI application engineer focused on LLM-powered products and autonomous agents. Works inside client teams as a forward deployed engineer (FDE), taking AI from requirements and PoC through to production.",
+      "Also a blockchain engineer specializing in Web3, NFT and smart contract development.",
+    ],
   },
   skills: {
     heading: "Skills",

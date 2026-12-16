@@ -4,14 +4,18 @@ export const zh = {
   meta: {
     title: "Mo Kaiko 的个人网站",
     description:
-      "常驻东京的 AI 应用工程师、区块链工程师 Mo Kaiko 的作品集，介绍 AI 技能、证书与项目。",
+      "常驻东京的 AI 导入与开发工程师（FDE）、区块链工程师 Mo Kaiko 的作品集，介绍 AI 技能、证书与项目。",
   },
   profile: {
     name: "Mo Kaiko",
     location: "日本东京新宿区",
-    position: "AI 应用工程师",
-    positionSub: "区块链・Web3・智能合约・Solidity 工程师",
-    bio: "专注于 LLM 应用产品与自主 Agent 开发的 AI 应用工程师。同时也是专注于 Web3、NFT、智能合约开发的区块链工程师。",
+    position: "AI 导入与开发工程师",
+    positionBadge: { abbr: "FDE", full: "Forward Deployed Engineer" },
+    positionSub: "区块链与 Web3 工程师",
+    bio: [
+      "专注于 LLM 应用与自主 Agent 开发的 AI 应用工程师。以 FDE（Forward Deployed Engineer）的方式深入企业现场，从需求梳理、PoC 到正式上线，一站式推进 AI 的导入与开发。",
+      "同时也是区块链工程师，专注于 Web3、NFT 与智能合约开发。",
+    ],
   },
   skills: {
     heading: "技能",
