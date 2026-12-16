@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 
+import avatar from "@/assets/me.png";
 import { ContactSection } from "@/components/contact-section";
 import { ProfileSection } from "@/components/profile-section";
 import { ShowcaseSection } from "@/components/showcase-section";
@@ -10,14 +11,26 @@ import { certificateGroups } from "@/content/certificates";
 import { projectGroups } from "@/content/projects";
 import { htmlLang, isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { SITE_URL } from "@/lib/site";
+import { buildProfileJsonLd, serializeJsonLd } from "@/lib/structured-data";
 
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const dict = await getDictionary(lang);
+  const jsonLd = buildProfileJsonLd(
+    lang,
+    dict,
+    new URL(avatar.src, SITE_URL).href,
+  );
 
   return (
     <div className="min-h-screen bg-white text-gray-800">
+      {/* Structured data for search engines and AI (schema.org ProfilePage + Person) */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+      />
       <SiteHeader
         name={dict.profile.name}
         locale={lang}

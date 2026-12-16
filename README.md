@@ -10,6 +10,10 @@ https://mokaiko.vercel.app/
   - `/` にアクセスすると、Cookie（前回選んだ言語）→ ブラウザの言語 → 日本語 の順で振り分けます
 - モバイルフレンドリーなレスポンシブデザイン
 - 証明書・プロジェクト画像の拡大表示
+- 検索エンジン・AI 向けの情報（すべて辞書とコンテンツから自動生成）
+  - `robots.txt`（全クローラー許可）・`sitemap.xml`（hreflang 付き）
+  - 各ページの JSON-LD（schema.org の `ProfilePage` / `Person` / プロジェクト）
+  - `/llms.txt`（[llmstxt.org](https://llmstxt.org) 形式の英語サマリー）
 
 ## 技術スタック
 

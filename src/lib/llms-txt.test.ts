@@ -1,0 +1,43 @@
+import { describe, expect, it } from "vitest";
+
+import { buildLlmsTxt } from "./llms-txt";
+
+describe("buildLlmsTxt", () => {
+  const text = buildLlmsTxt();
+  const lines = text.split("\n");
+
+  it("starts with the name and a one-line summary, as llmstxt.org specifies", () => {
+    expect(lines[0]).toBe("# Mo Kaiko");
+    expect(lines[2]).toMatch(
+      /^> Applied AI Engineer \(Forward Deployed Engineer, FDE\)/,
+    );
+  });
+
+  it("uses only H2 sections after the title", () => {
+    const headings = lines.filter((line) => line.startsWith("#"));
+    expect(headings[0]).toBe("# Mo Kaiko");
+    for (const heading of headings.slice(1)) expect(heading).toMatch(/^## /);
+  });
+
+  it("links every language page", () => {
+    for (const locale of ["en", "ja", "zh"]) {
+      expect(text).toContain(`(https://mokaiko.vercel.app/${locale})`);
+    }
+  });
+
+  it("names the person and the main role in Japanese and Chinese too", () => {
+    expect(text).toContain("モウ カイコウ");
+    expect(text).toContain("AI 導入・開発エンジニア");
+    expect(text).toContain("AI 导入与开发工程师");
+  });
+
+  it("links projects to their primary link", () => {
+    expect(text).toContain(
+      "](https://apps.apple.com/jp/app/%E5%A4%96%E5%85%8D%E5%88%87%E6%9B%BF/id6844368329): ",
+    );
+  });
+
+  it("never contains the email address", () => {
+    expect(text).not.toContain("gmail");
+  });
+});
