@@ -114,7 +114,7 @@ export function ShowcaseCard<Id extends string>({
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col p-4">
-        <h4 className="mb-1.5 text-base leading-snug font-semibold text-gray-800">
+        <h4 className="mb-1.5 text-base leading-snug font-semibold text-balance [word-break:auto-phrase] text-gray-800">
           {text.title}
         </h4>
         <CardDescription

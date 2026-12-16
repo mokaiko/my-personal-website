@@ -19,7 +19,7 @@ export function ContactSection({
 }) {
   return (
     <section className="mx-auto max-w-2xl">
-      <h2 className="mb-6 text-center text-2xl font-semibold">
+      <h2 className="mb-6 text-center text-2xl font-bold text-gray-800">
         {contact.heading}
       </h2>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

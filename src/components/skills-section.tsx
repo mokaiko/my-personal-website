@@ -33,9 +33,12 @@ export function SkillsSection({ skills }: { skills: Dictionary["skills"] }) {
           return (
             <div
               key={group.id}
-              className={`rounded-xl border bg-linear-to-b to-white p-6 shadow-md transition-shadow hover:shadow-lg ${accent.card}`}
+              className={`rounded-xl border bg-linear-to-b to-white p-6 shadow-xs transition-shadow hover:shadow-lg ${accent.card}`}
             >
-              <h3 className={`mb-4 text-lg font-semibold ${accent.title}`}>
+              {/* break-keep: wrap only at spaces, never inside a word such as ブロックチェーン */}
+              <h3
+                className={`mb-4 text-lg font-semibold text-balance break-keep ${accent.title}`}
+              >
                 {skills.groups[group.id]}
               </h3>
               <div className="flex flex-wrap gap-2">
