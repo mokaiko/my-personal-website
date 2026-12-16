@@ -43,7 +43,7 @@ describe.each(Object.entries(dictionaries))(
 describe("migrated text", () => {
   it("keeps known strings intact", () => {
     expect(ja.profile.name).toBe("モウ カイコウ");
-    expect(en.meta.title).toBe("Mo Kaiko's Personal Website");
+    expect(en.meta.title).toBe("Mo Kaiko | Applied AI Engineer (FDE)");
     expect(en.projects.items.apollo.description).toContain("Security systems:");
     expect(zh.certificates.items.encode.description[0]).toBe(
       "🎓 ETHDenver × Encode Club Solidity 训练营第一期毕业认证",

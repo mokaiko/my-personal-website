@@ -2,7 +2,7 @@ import type { Dictionary } from "../types";
 
 export const en = {
   meta: {
-    title: "Mo Kaiko's Personal Website",
+    title: "Mo Kaiko | Applied AI Engineer (FDE)",
     description:
       "Portfolio of Mo Kaiko, an applied AI engineer (FDE) and blockchain engineer based in Tokyo: AI skills, certificates and projects.",
   },

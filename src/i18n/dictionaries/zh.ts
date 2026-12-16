@@ -2,7 +2,7 @@ import type { Dictionary } from "../types";
 
 export const zh = {
   meta: {
-    title: "Mo Kaiko 的个人网站",
+    title: "Mo Kaiko｜AI 导入与开发工程师（FDE）",
     description:
       "常驻东京的 AI 导入与开发工程师（FDE）、区块链工程师 Mo Kaiko 的作品集，介绍 AI 技能、证书与项目。",
   },
