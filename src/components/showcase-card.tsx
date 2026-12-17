@@ -88,6 +88,7 @@ export function ShowcaseCard<Id extends string>({
 
   return (
     <div
+      data-card=""
       className={`flex overflow-hidden rounded-xl border bg-white shadow-xs transition-shadow hover:shadow-lg ${accent.card}`}
     >
       <div
