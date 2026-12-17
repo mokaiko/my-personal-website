@@ -95,6 +95,10 @@ export const projectGroups: readonly ShowcaseGroup<
             label: { text: "App Store" },
             primary: true,
           },
+          {
+            href: "https://integral.mokaiko.com/",
+            label: { action: "viewWebsite" },
+          },
         ],
       },
     ],
@@ -117,6 +121,10 @@ export const projectGroups: readonly ShowcaseGroup<
             href: "https://apps.apple.com/jp/app/%E5%A4%96%E5%85%8D%E5%88%87%E6%9B%BF/id6844368329",
             label: { text: "App Store" },
             primary: true,
+          },
+          {
+            href: "https://gaimen.mokaiko.com/",
+            label: { action: "viewWebsite" },
           },
         ],
       },
