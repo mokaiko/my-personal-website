@@ -75,7 +75,7 @@ export const projectGroups: readonly ShowcaseGroup<
             primary: true,
           },
           {
-            href: "https://firstra.vercel.app/",
+            href: "https://firstra.mokaiko.com/",
             label: { action: "viewWebsite" },
           },
         ],
