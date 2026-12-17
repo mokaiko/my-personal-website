@@ -53,7 +53,7 @@ export const projectGroups: readonly ShowcaseGroup<
         ],
         links: [
           {
-            href: "https://nyushi-taisaku.vercel.app/",
+            href: "https://nyushi.mokaiko.com/",
             label: { action: "viewWebsite" },
             primary: true,
           },
