@@ -131,7 +131,7 @@ export const projectGroups: readonly ShowcaseGroup<
         ],
         links: [
           {
-            href: "https://chinese-restaurants-in-tokyo.vercel.app/",
+            href: "https://chuka.mokaiko.com/",
             label: { action: "viewWebsite" },
             primary: true,
           },
@@ -149,7 +149,7 @@ export const projectGroups: readonly ShowcaseGroup<
         images: [{ source: nitchuGakuin, id: "nitchuGakuin" }],
         links: [
           {
-            href: "https://nitchu-gakuin-collections-frontend.vercel.app/",
+            href: "https://nitchu.mokaiko.com/",
             label: { action: "viewWebsite" },
             primary: true,
           },
@@ -217,7 +217,7 @@ export const projectGroups: readonly ShowcaseGroup<
         images: [{ source: cryptoTrends, id: "cryptoTrends" }],
         links: [
           {
-            href: "https://crypto-trends-indicators.vercel.app/index.html",
+            href: "https://crypto-trends.mokaiko.com/index.html",
             label: { action: "viewWebsite" },
             primary: true,
           },
