@@ -9,7 +9,7 @@ import { zh } from "@/i18n/dictionaries/zh";
 
 import { stripBullet } from "./description";
 import { SITE_URL } from "./site";
-import { personNames, primaryHref } from "./structured-data";
+import { personNames, projectUrls } from "./structured-data";
 
 const pageNames: Record<Locale, string> = {
   en: "English",
@@ -45,11 +45,13 @@ export function buildLlmsTxt(): string {
     group.items.flatMap((item) => {
       const [first, ...rest] = en.projects.items[item.id].description;
       const title = en.projects.items[item.id].title;
-      const href = primaryHref(item);
-      const name = href ? `[${title}](${href})` : title;
+      const { url, installUrl } = projectUrls(item);
+      const name = url ? `[${title}](${url})` : title;
       return [
         `- ${name}: ${first}`,
         ...rest.map((line) => `  - ${stripBullet(line)}`),
+        // 有自己网站的 app：标题链接到网站，App Store 放在最后一行
+        ...(installUrl ? [`  - [App Store](${installUrl})`] : []),
       ];
     }),
   );

@@ -33,6 +33,27 @@ export function isAppStoreLink(href: string): boolean {
   return new URL(href).host === "apps.apple.com";
 }
 
+/** 卡片的「查看网站」链接。 */
+function websiteHref(item: ShowcaseItem<string>): string | undefined {
+  return item.links?.find(
+    (link) => "action" in link.label && link.label.action === "viewWebsite",
+  )?.href;
+}
+
+/**
+ * 给搜索引擎和 AI 的项目地址：一般就是主链接。
+ * App Store 上的 app 如果有自己的网站，url 用网站，App Store 放进 installUrl。
+ */
+export function projectUrls(item: ShowcaseItem<string>): {
+  url: string | undefined;
+  installUrl?: string;
+} {
+  const href = primaryHref(item);
+  const website =
+    href !== undefined && isAppStoreLink(href) ? websiteHref(item) : undefined;
+  return website ? { url: website, installUrl: href } : { url: href };
+}
+
 function issuerName(item: ShowcaseItem<string>): string | undefined {
   for (const entry of item.meta ?? []) {
     if (entry.label === "issuer" && "value" in entry) return entry.value;
@@ -47,12 +68,14 @@ function projectNode(
 ): JsonLdNode {
   const href = primaryHref(item);
   const isIosApp = href !== undefined && isAppStoreLink(href);
+  const { url, installUrl } = projectUrls(item);
   return {
     "@type": isIosApp ? "MobileApplication" : "CreativeWork",
     "@id": `${pageUrl}#project-${item.id}`,
     name: text.title,
     description: summarize(text.description),
-    ...(href && { url: href }),
+    ...(url && { url }),
+    ...(installUrl && { installUrl }),
     ...(isIosApp && { operatingSystem: "iOS" }),
     author: { "@id": PERSON_ID },
   };

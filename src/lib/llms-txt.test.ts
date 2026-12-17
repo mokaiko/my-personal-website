@@ -31,10 +31,15 @@ describe("buildLlmsTxt", () => {
     expect(text).toContain("AI 导入与开发工程师");
   });
 
-  it("links projects to their primary link", () => {
+  it("links an app to its own website, with the App Store below it", () => {
+    expect(text).toContain("](https://gaimen.mokaiko.com/): ");
     expect(text).toContain(
-      "](https://apps.apple.com/jp/app/%E5%A4%96%E5%85%8D%E5%88%87%E6%9B%BF/id6844368329): ",
+      "  - [App Store](https://apps.apple.com/jp/app/%E5%A4%96%E5%85%8D%E5%88%87%E6%9B%BF/id6844368329)",
     );
+  });
+
+  it("links a website project to its website", () => {
+    expect(text).toContain("](https://nyushi.mokaiko.com/): ");
   });
 
   it("never contains the email address", () => {

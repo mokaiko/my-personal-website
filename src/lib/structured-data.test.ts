@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
 
 import { projectGroups } from "@/content/projects";
+import type { ShowcaseLink } from "@/content/types";
 import { en } from "@/i18n/dictionaries/en";
 import { ja } from "@/i18n/dictionaries/ja";
 
 import {
   buildProfileJsonLd,
   PERSON_ID,
+  projectUrls,
   serializeJsonLd,
 } from "./structured-data";
 
@@ -70,7 +72,55 @@ describe("buildProfileJsonLd", () => {
       operatingSystem: "iOS",
       author: { "@id": PERSON_ID },
     });
-    expect(String(app?.url)).toContain("apps.apple.com");
+  });
+
+  it("points an app with its own website there, and installs it from the App Store", () => {
+    const app = nodes(data).find(
+      (node) => node["@id"] === "https://mokaiko.com/en#project-gaimenKirikae",
+    );
+    expect(app?.url).toBe("https://gaimen.mokaiko.com/");
+    expect(String(app?.installUrl)).toContain("apps.apple.com");
+  });
+});
+
+describe("projectUrls", () => {
+  const APP_STORE = "https://apps.apple.com/jp/app/example/id1";
+  const WEBSITE = "https://example.mokaiko.com/";
+  const appStore: ShowcaseLink = {
+    href: APP_STORE,
+    label: { text: "App Store" },
+    primary: true,
+  };
+  const website: ShowcaseLink = {
+    href: WEBSITE,
+    label: { action: "viewWebsite" },
+  };
+  const card = (links: ShowcaseLink[]) => ({
+    id: "example",
+    accent: "rose" as const,
+    images: [],
+    links,
+  });
+
+  it("uses the website of a website card", () => {
+    expect(projectUrls(card([{ ...website, primary: true }]))).toEqual({
+      url: WEBSITE,
+    });
+  });
+
+  it("uses an app's own website, with the App Store to install it", () => {
+    expect(projectUrls(card([appStore, website]))).toEqual({
+      url: WEBSITE,
+      installUrl: APP_STORE,
+    });
+  });
+
+  it("uses the App Store for an app without a website", () => {
+    expect(projectUrls(card([appStore]))).toEqual({ url: APP_STORE });
+  });
+
+  it("has no url for a card without links", () => {
+    expect(projectUrls(card([]))).toEqual({ url: undefined });
   });
 });
 
