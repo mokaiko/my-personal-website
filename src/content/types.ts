@@ -92,13 +92,10 @@ export interface ShowcaseGroup<GroupId extends string, Id extends string> {
   readonly items: readonly ShowcaseItem<Id>[];
 }
 
-export type SkillIcon =
-  | { readonly kind: "emoji"; readonly value: string }
-  | { readonly kind: "image"; readonly source: ImageSource };
-
 export interface SkillTag {
   readonly name: string;
-  readonly icon: SkillIcon;
+  /** 显示在名称前的小 logo。 */
+  readonly icon: ImageSource;
 }
 
 /** Skill card color scheme; the class names live in components/skills-section.tsx. */
