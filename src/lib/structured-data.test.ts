@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { contacts } from "@/content/contacts";
 import { projectGroups } from "@/content/projects";
 import type { ShowcaseLink } from "@/content/types";
 import { en } from "@/i18n/dictionaries/en";
@@ -13,6 +14,11 @@ import {
 } from "./structured-data";
 
 const IMAGE = "https://mokaiko.com/_next/static/media/me.png";
+
+// contacts 里实际登记的邮箱地址，换邮箱时这些测试会跟着检查新地址
+const emailAddresses = contacts.flatMap((contact) =>
+  "email" in contact ? [`${contact.email.user}@${contact.email.domain}`] : [],
+);
 
 function nodes(data: Record<string, unknown>) {
   return data["@graph"] as Record<string, unknown>[];
@@ -54,7 +60,10 @@ describe("buildProfileJsonLd", () => {
   });
 
   it("never contains the email address", () => {
-    expect(serializeJsonLd(data)).not.toContain("gmail");
+    expect(emailAddresses).toHaveLength(1);
+    for (const address of emailAddresses) {
+      expect(serializeJsonLd(data)).not.toContain(address);
+    }
   });
 
   it("lists every project, App Store apps as iOS apps by the person", () => {

@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 
+import { contacts } from "@/content/contacts";
+
 import { buildLlmsTxt } from "./llms-txt";
+
+// contacts 里实际登记的邮箱地址，换邮箱时这些测试会跟着检查新地址
+const emailAddresses = contacts.flatMap((contact) =>
+  "email" in contact ? [`${contact.email.user}@${contact.email.domain}`] : [],
+);
 
 describe("buildLlmsTxt", () => {
   const text = buildLlmsTxt();
@@ -43,6 +50,7 @@ describe("buildLlmsTxt", () => {
   });
 
   it("never contains the email address", () => {
-    expect(text).not.toContain("gmail");
+    expect(emailAddresses).toHaveLength(1);
+    for (const address of emailAddresses) expect(text).not.toContain(address);
   });
 });
