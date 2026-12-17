@@ -10,6 +10,7 @@ export type CertificateId =
   | "ethereum10Years";
 export type ProjectGroupId = "edu" | "life" | "web3";
 export type ProjectId =
+  | "uecAiTutor"
   | "nyushi"
   | "firstra"
   | "integralPractice"
@@ -37,6 +38,7 @@ export type ImageId =
   | "alchemyUNft"
   | "encode"
   | "ethereum10Years"
+  | "uecAiTutor"
   | "nyushi"
   | "firstra"
   | "integralPractice"

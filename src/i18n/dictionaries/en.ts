@@ -95,6 +95,18 @@ export const en = {
       web3: "Blockchain / Web3",
     },
     items: {
+      uecAiTutor: {
+        title: "AI Tutor - Algorithms and Data Structures",
+        description: [
+          'A study AI tutor for the University of Electro-Communications course "Algorithms and Data Structures with Programming Exercises". Its motto: not the answer, but how to think. Students can ask about the course at any time, and the tutor works through each problem with them, starting from hints at their level.',
+          '・Step-by-step hints: no answers up front — hint → approach → explanation, so students solve it themselves, with "More hints" and "Explain in detail" one tap away',
+          "・Fitted to this course: explanations follow the syllabus and the C style used in class, and answers take the student's progress in the study notes into account",
+          "・Companion study site: notes, a knowledge map and a review game for every lecture, with progress saved to the university account",
+          "・UI and answers in 3 languages: JA / ZH / EN, with Japanese alongside technical terms",
+          "・Privacy first: questions and answers are never stored on the server; chat history stays in the student's browser",
+          "・For UEC students only (sign in with a university Google account)",
+        ],
+      },
       nyushi: {
         title: "Graduate Entrance Exam Prep",
         description: [
@@ -218,6 +230,7 @@ export const en = {
     alchemyUNft: "Alchemy University EVM Chain Certification NFT",
     encode: "Encode Graduate Certificate NFT",
     ethereum10Years: "Ten Years Of Ethereum NFT",
+    uecAiTutor: "AI Tutor - a study AI for Algorithms and Data Structures",
     nyushi: "Graduate Entrance Exam Prep - AI study platform",
     firstra: "Firstra - learning and task management app",
     integralPractice: "Integral Practice - integral calculus drill app",

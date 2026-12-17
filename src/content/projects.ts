@@ -9,6 +9,7 @@ import integralPractice from "@/assets/project-integral-practice.webp";
 import nitchuGakuin from "@/assets/project-nitchu-gakuin.webp";
 import nyushi from "@/assets/project-nyushi.webp";
 import tokyoChinese from "@/assets/project-tokyo-chinese.webp";
+import uecAiTutor from "@/assets/project-uec-ai-tutor.webp";
 import volcanoSvg from "@/assets/project-volcano.svg";
 
 import type { ProjectGroupId, ProjectId, ShowcaseGroup } from "./types";
@@ -24,6 +25,23 @@ export const projectGroups: readonly ShowcaseGroup<
     id: "edu",
     barClassName: "bg-rose-400",
     items: [
+      {
+        id: "uecAiTutor",
+        accent: "rose",
+        images: [
+          {
+            source: uecAiTutor,
+            id: "uecAiTutor",
+          },
+        ],
+        links: [
+          {
+            href: "https://uec-ai-tutor.vercel.app/",
+            label: { action: "viewWebsite" },
+            primary: true,
+          },
+        ],
+      },
       {
         id: "nyushi",
         accent: "rose",
