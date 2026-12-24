@@ -10,7 +10,7 @@ import { zh } from "@/i18n/dictionaries/zh";
 import type { Dictionary, ShowcaseText } from "@/i18n/types";
 
 import { summarize } from "./description";
-import { SITE_URL } from "./site";
+import { canonicalPath, SITE_URL } from "./site";
 
 /** The same id on every language's page, so search engines see one person. */
 export const PERSON_ID = `${SITE_URL}/#person`;
@@ -90,7 +90,7 @@ export function buildProfileJsonLd(
   dict: Dictionary,
   imageUrl: string,
 ): JsonLdNode {
-  const pageUrl = `${SITE_URL}/${lang}`;
+  const pageUrl = `${SITE_URL}${canonicalPath(lang)}`;
   const { profile } = dict;
 
   const person: JsonLdNode = {

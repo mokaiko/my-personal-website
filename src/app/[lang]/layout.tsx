@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 
 import { htmlLang, isLocale, locales, ogLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { alternateLanguages, SITE_URL } from "@/lib/site";
+import { alternateLanguages, canonicalPath, SITE_URL } from "@/lib/site";
 
 import "../globals.css";
 
@@ -40,13 +40,13 @@ export async function generateMetadata({
     },
     icons: { icon: { url: "/favicon.svg", type: "image/svg+xml" } },
     alternates: {
-      canonical: `/${lang}`,
+      canonical: canonicalPath(lang),
       languages: alternateLanguages(),
     },
     // The image itself comes from ./opengraph-image.tsx and is merged in by Next.
     openGraph: {
       type: "website",
-      url: `/${lang}`,
+      url: canonicalPath(lang),
       siteName: dict.profile.name,
       title: dict.meta.title,
       description: dict.meta.description,

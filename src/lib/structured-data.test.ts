@@ -59,6 +59,11 @@ describe("buildProfileJsonLd", () => {
     expect(person.jobTitle).toContain(ja.profile.position);
   });
 
+  it("uses the root URL for the Japanese page, like its canonical link", () => {
+    const page = only(buildProfileJsonLd("ja", ja, IMAGE), "ProfilePage");
+    expect(page.url).toBe("https://mokaiko.com/");
+  });
+
   it("never contains the email address", () => {
     expect(emailAddresses).toHaveLength(1);
     for (const address of emailAddresses) {

@@ -1,5 +1,6 @@
 import {
   getRedirectUrl,
+  getRewrittenUrl,
   unstable_doesMiddlewareMatch,
 } from "next/experimental/testing/server";
 import { NextRequest } from "next/server";
@@ -31,8 +32,22 @@ describe("proxy redirect", () => {
     expect(getRedirectUrl(response)).toBe(`${BASE}/zh`);
   });
 
-  it("falls back to ja without any hints", () => {
-    expect(getRedirectUrl(proxy(request("/")))).toBe(`${BASE}/ja`);
+  // 搜索引擎爬虫不带 Accept-Language，要在根地址直接拿到日语页面，而不是跳转
+  it.each([
+    ["without any hints", {}],
+    ["for a Japanese browser", { "accept-language": "ja,en;q=0.8" }],
+    [
+      "for the ja cookie",
+      { "accept-language": "en-US", cookie: "NEXT_LOCALE=ja" },
+    ],
+  ])("serves the Japanese page at / %s", (_, headers) => {
+    const response = proxy(request("/", headers));
+    expect(getRedirectUrl(response)).toBeNull();
+    expect(getRewrittenUrl(response)).toBe(`${BASE}/ja`);
+  });
+
+  it("still redirects other paths to ja", () => {
+    expect(getRedirectUrl(proxy(request("/foo")))).toBe(`${BASE}/ja/foo`);
   });
 
   it("keeps the rest of the path and the query string", () => {
